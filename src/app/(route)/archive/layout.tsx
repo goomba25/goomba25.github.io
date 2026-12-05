@@ -1,5 +1,5 @@
-import Sidebar from "@/app/_components/Sidebar"
-import styles from "@/styles/_layouts/sublayout.module.css"
+import Sidebar from "@/components/archive/Sidebar"
+import styles from "./layout.module.css"
 
 export default function ArchiveLayout({
   children,

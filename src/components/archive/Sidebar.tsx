@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { CategoryLists } from '@/_lib/categoryLists'
-import styles from "@/styles/sidebar.module.css"
+import { categoryGroups } from '@/config/categories'
+import styles from "./Sidebar.module.css"
 
 export default function Sidebar() {
   return (
     <aside className={styles.sidebar}>
-      {CategoryLists.map((section) => (
+      {categoryGroups.map((section) => (
         <div key={section.title} className={styles.sidebarSection}>
           <h3 className={styles.sidebarTitle}>{section.title}</h3>
           <ul className={styles.sidebarList}>

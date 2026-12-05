@@ -1,36 +1,42 @@
-import { getPostBySlug, getAllPosts } from "@/_lib/postUtils";
-import { SerializedPost } from "@/_lib/_interface/post";
-import styles from "@/styles/_pages/postPage.module.css"
+import { notFound } from "next/navigation";
+import { compileMDX } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
+import { getAllPosts, getPost } from "@/lib/posts";
 
-export default async function PostPage({ 
-  params 
-} : {
-  params: { category: string, slug: string }
+export function generateStaticParams() {
+  return getAllPosts().flatMap(({ categories, slug }) =>
+    Array.from(new Set(categories), (category) => ({ category, slug }))
+  );
+}
+
+export default async function PostPage({
+  params,
+}: {
+  params: { category: string; slug: string };
 }) {
-  const post: SerializedPost = await getPostBySlug(params.category, params.slug);
+  const post = getPost(params.category, params.slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const { content } = await compileMDX({
+    source: post.content,
+    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
+  });
 
   return (
-    <article className={styles.container}>
-      <h1 className={styles.title}>{post.title}</h1>
-      <div className={styles.meta}>
+    <article>
+      <h1>{post.title}</h1>
+      <div>
         <time>{new Date(post.date).toLocaleDateString()}</time>
-        <ul className={styles.categories}>
-          {post.categories.map(category => (
+        <ul>
+          {post.categories.map((category) => (
             <li key={category}>{category}</li>
           ))}
         </ul>
       </div>
-      <div className={styles.contents + " markdown"}>
-        {post.content}
-      </div>
+      <div className="markdown">{content}</div>
     </article>
   );
-}
-
-export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return posts.map((post) => ({
-    category: post.categories[0],
-    slug: post.slug,
-  }));
 }

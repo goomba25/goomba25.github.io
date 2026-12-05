@@ -1,4 +1,4 @@
-export const CategoryLists = [
+export const categoryGroups = [
   {
     title: "Programming",
     items: [
@@ -25,3 +25,5 @@ export const CategoryLists = [
     ],
   },
 ];
+
+export const categories = categoryGroups.flatMap(({ items }) => items);

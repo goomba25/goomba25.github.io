@@ -1,10 +1,10 @@
-import FooterStyle from "@/styles/footer.module.css"
+import FooterStyle from "./Footer.module.css"
 
 export default function Footer() {
   return (
     <footer className={FooterStyle.global}>
       <p className={FooterStyle.copyright}>
-        &copy; <span></span> Goomba&apos;s github blog. All Rights Reserved.
+        &copy; Goomba&apos;s github blog. All Rights Reserved.
       </p>
     </footer>
   );

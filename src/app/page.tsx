@@ -1,5 +1,4 @@
-import Image from "next/image";
-import styles from "@/styles/_pages/profile.module.css"
+import styles from "./profile.module.css"
 
 export default function Home() {
   return (

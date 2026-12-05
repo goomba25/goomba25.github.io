@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Header from "@/app/_components/Header";
-import Footer from "@/app/_components/Footer";
-import ScrollToTopButton from "@/app/_components/ScrollToTopButton"
+import { site } from "@/config/site";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import ScrollToTopButton from "@/components/layout/ScrollToTopButton"
 import "@/styles/globals.css";
-import styles from "@/styles/_layouts/layout.module.css"
+import styles from "./layout.module.css"
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Goomba's Pages",
-  description: "Goomba's Github pages, using NextJS",
+  title: site.title,
+  description: site.description,
   icons: {
     icon: "/favicon.ico",
   },
