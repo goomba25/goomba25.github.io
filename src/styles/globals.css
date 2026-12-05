@@ -3,6 +3,16 @@
 @import "./typography.css";
 @import "./markdown.css";
 
+html {
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+
 *,
 *::before,
 *::after {

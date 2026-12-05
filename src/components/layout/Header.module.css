@@ -1,7 +1,12 @@
 .global {
   background-color: var(--color-header);
   border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.inner {
+  max-width: var(--layout-max-width);
   min-height: var(--layout-header-height);
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
@@ -16,18 +21,17 @@
   font-weight: var(--font-weight-bold);
   font-style: italic;
   text-decoration: none;
+  justify-self: start;
+  margin-inline-start: var(--space-6);
 }
 
 .list {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-3);
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.list_item + .list_item {
-  border-inline-start: var(--border-width) solid var(--color-border);
 }
 
 .nav_link {
@@ -47,4 +51,25 @@
 .page_name:active,
 .nav_link:active {
   color: var(--color-link-active);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-4);
+  margin-inline-start: auto;
+}
+
+/* Match the archive sidebar’s desktop column. */
+@media (min-width: 48rem) {
+  .inner {
+    display: grid;
+    grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
+  }
+
+  .page_name {
+    justify-self: start;
+  }
 }
