@@ -8,7 +8,7 @@ export default function Header() {
       <Link href="/" className={HeaderStyle.page_name}>
         {site.name}
       </Link>
-      <nav className={HeaderStyle.nav}>
+      <nav>
         <ul className={HeaderStyle.list}>
           <li className={HeaderStyle.list_item}>
             <Link href="/" className={HeaderStyle.nav_link}>Profile</Link>

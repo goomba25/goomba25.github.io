@@ -1,18 +1,24 @@
 .scrollToTop {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background-color: #0070f3;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
+  inset-inline-end: var(--space-5);
+  inset-block-end: var(--space-5);
+  z-index: var(--z-floating);
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+  border: 0;
+  border-radius: var(--radius-round);
+  width: var(--control-size);
+  height: var(--control-size);
+  font-size: var(--font-size-title);
+  box-shadow: var(--shadow-floating);
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color var(--transition-fast);
 }
 
 .scrollToTop:hover {
-  background-color: #0051a8;
+  background-color: var(--color-button-hover);
+}
+
+.scrollToTop:active {
+  background-color: var(--color-button-active);
 }

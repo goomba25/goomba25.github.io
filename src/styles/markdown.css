@@ -1,95 +1,79 @@
 .markdown {
-  line-height: 1.75;
-  font-size: 1rem;
+  line-height: var(--line-height-reading);
   word-break: keep-all;
 }
 
-/* 제목 ---------------------------------- */
-.markdown h1,
-.markdown h2,
-.markdown h3,
-.markdown h4,
-.markdown h5,
-.markdown h6 {
-  font-weight: bold;
-  margin-top: 2.2rem;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: var(--space-8) var(--space-4);
 }
 
-.markdown h1 { font-size: 2rem; }
-.markdown h2 { font-size: 1.6rem; }
-.markdown h3 { font-size: 1.3rem; }
-.markdown h4 { font-size: 1.15rem; }
-.markdown h5 { font-size: 1rem; }
-.markdown h6 { font-size: 0.9rem; }
+.markdown h2 { font-size: var(--font-size-heading); }
+.markdown h3 { font-size: var(--font-size-title); }
+.markdown h4 { font-size: var(--font-size-subtitle); }
+.markdown h5 { font-size: var(--font-size-body); }
+.markdown h6 { font-size: var(--font-size-small); }
 
-/* 문단 ---------------------------------- */
-.markdown p {
-  margin: 1rem 0;
+.markdown :is(p, ul, ol) {
+  margin-block: var(--space-4);
 }
 
-/* 리스트 --------------------------------- */
-.markdown ul,
-.markdown ol {
-  margin: 1rem 0;
-  padding-left: 1.6rem;
+.markdown :is(ul, ol) {
+  padding-inline-start: var(--space-6);
 }
 
 .markdown li {
-  margin: 0.35rem 0;
+  margin-block: var(--space-1);
 }
 
-/* 인용문 -------------------------------- */
 .markdown blockquote {
-  margin: 1.5rem 0;
-  padding: 0.8rem 1rem;
-  border-left: 4px solid;
-  opacity: 0.9;
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: var(--border-emphasis) solid var(--color-quote-border);
+  background-color: var(--color-quote-background);
 }
 
-/* 인라인 코드 */
+.markdown :is(pre, :not(pre) > code) {
+  background-color: var(--color-code-background);
+  color: var(--color-code-text);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-small);
+}
+
 .markdown :not(pre) > code {
-  padding: 0.15rem 0.35rem;
-  border-radius: 5px;
-  font-size: 0.9rem;
+  padding: 0 var(--space-1);
+  overflow-wrap: anywhere;
 }
 
-/* 표 -------------------------------------- */
+.markdown pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+}
+
 .markdown table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 0.95rem;
+  margin-block: var(--space-6);
 }
 
-.markdown th,
-.markdown td {
-  padding: 0.75rem;
-  border: 1px solid;
+.markdown :is(th, td) {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
 }
 
 .markdown th {
-  font-weight: 600;
-  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--color-table-header);
+  text-align: start;
 }
 
-/* 이미지 ---------------------------------- */
 .markdown img {
   max-width: 100%;
-  border-radius: 8px;
-  margin: 1.2rem 0;
+  border-radius: var(--radius-medium);
+  margin-block: var(--space-5);
 }
 
-/* 링크 ----------------------------------- */
-.markdown a {
-  text-decoration: underline;
-  font-weight: 500;
-}
-
-/* HR -------------------------------------- */
 .markdown hr {
-  margin: 2rem 0;
-  border: none;
-  border-top: 1px solid;
+  margin-block: var(--space-8);
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
 }

@@ -1,24 +1,23 @@
 .sidebar {
-  padding: 1rem;
-  background-color: #f7fafc;
-  border-radius: 4px;
+  padding: var(--space-4);
+  background-color: var(--color-sidebar);
+  border-radius: var(--radius-small);
 }
 
-.sidebarSection {
-  margin-bottom: 1.5rem;
+.sidebarSection + .sidebarSection {
+  margin-top: var(--space-6);
 }
 
 .sidebarTitle {
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+  font-size: var(--font-size-subtitle);
+  margin-block: 0 var(--space-2);
 }
 
 .sidebarList {
-  list-style-type: none;
+  list-style: none;
   padding: 0;
 }
 
 .sidebarItem {
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-1);
 }
