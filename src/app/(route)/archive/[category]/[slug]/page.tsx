@@ -22,6 +22,13 @@ export default async function PostPage({
 
   const { content } = await compileMDX({
     source: post.content,
+    components: {
+      table: (props) => (
+        <div className="markdown-table-scroll" role="region" aria-label="Table" tabIndex={0}>
+          <table {...props} />
+        </div>
+      ),
+    },
     options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
   });
 

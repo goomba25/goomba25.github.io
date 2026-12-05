@@ -27,9 +27,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
       </head>
-      <body>
+      <body className={styles.shell}>
+        <a className={styles.skipLink} href="#main-content">Skip to content</a>
         <Header />
-        <main className={styles.main}>{children}</main>
+        <main className={styles.main} id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <ScrollToTopButton />
       </body>

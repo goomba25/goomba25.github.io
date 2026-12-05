@@ -1,27 +1,19 @@
 .layout {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--layout-gutter);
 }
 
-.sidebar {
-  width: 100%;
-}
-
 .content {
-  flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
-/* Mobile first. See the breakpoint convention in styles/tokens.css. */
+/* 두 열에서는 카테고리 목록을 항상 표시하고 접기 버튼을 숨깁니다. */
 @media (min-width: 48rem) {
   .layout {
-    flex-direction: row;
+    --archive-disclosure-display: none;
+    --archive-categories-display: block;
+    grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
     gap: var(--layout-sidebar-gap);
-  }
-
-  .sidebar {
-    flex: 0 0 var(--layout-sidebar-width);
-    width: var(--layout-sidebar-width);
   }
 }

@@ -1,8 +1,7 @@
-import styles from "./profile.module.css"
 
 export default function Home() {
   return (
-    <div className={styles.container}>
+    <div>
       <h1>[ 서한승 포트폴리오 ]</h1>
         <br/>
         <p>

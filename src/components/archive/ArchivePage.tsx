@@ -23,7 +23,7 @@ export default function ArchivePage({
   category,
 }: ArchivePageProps) {
   return (
-    <div className={styles.container}>
+    <div>
       <h1>{title} ({totalPosts})</h1>
       {category !== undefined && totalPosts === 0 ? (
         <p className={styles.noPostsMessage}>No Post.</p>
