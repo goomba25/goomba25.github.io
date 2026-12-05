@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
-import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
+import { renderMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPost } from "@/lib/posts";
 
 export function generateStaticParams() {
@@ -20,17 +19,7 @@ export default async function PostPage({
     notFound();
   }
 
-  const { content } = await compileMDX({
-    source: post.content,
-    components: {
-      table: (props) => (
-        <div className="markdown-table-scroll" role="region" aria-label="Table" tabIndex={0}>
-          <table {...props} />
-        </div>
-      ),
-    },
-    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
-  });
+  const content = await renderMarkdown(post.content);
 
   return (
     <article>

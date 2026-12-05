@@ -12,6 +12,7 @@
 
   /* 페이지 전체 너비에 좌우 여백 포함 */
   --layout-max-width: 75rem;
+  --layout-reading-width: 52rem; /* 기술 문서 본문의 최대 너비 */
   --layout-gutter: var(--space-4);
   --layout-sidebar-width: 15.625rem;
   --layout-sidebar-gap: var(--space-8);
