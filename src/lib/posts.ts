@@ -1,0 +1,75 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import type { Post } from "@/types/post";
+
+const postsDirectory = path.join(process.cwd(), "_posts");
+let buildPosts: readonly Post[] | undefined;
+
+function readPosts(directory: string): Post[] {
+  const posts: Post[] = [];
+
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const filePath = path.join(directory, entry.name);
+
+    if (entry.isDirectory() && entry.name !== ".git") {
+      posts.push(...readPosts(filePath));
+    } else if (entry.isFile() && /\.mdx?$/.test(entry.name)) {
+      posts.push(parsePost(filePath));
+    }
+  }
+
+  return posts;
+}
+
+function parsePost(filePath: string): Post {
+  const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
+  const { title, date, excerpt, categories } = data;
+  const relativePath = path.relative(postsDirectory, filePath);
+
+  if (typeof title !== "string") {
+    throw new Error(`Missing or invalid title in ${relativePath}`);
+  }
+
+  const parsedDate = date ? new Date(date) : undefined;
+
+  if (parsedDate && Number.isNaN(parsedDate.getTime())) {
+    throw new Error(`Invalid date in ${relativePath}`);
+  }
+
+  return {
+    slug: path.basename(filePath).replace(/\.mdx?$/, ""),
+    title,
+    date: parsedDate?.toISOString().slice(0, 10) ?? "",
+    excerpt: typeof excerpt === "string" ? excerpt : "",
+    categories: Array.isArray(categories)
+      ? categories.filter((category): category is string => typeof category === "string" && category.length > 0)
+      : [],
+    content,
+  };
+}
+
+export function getAllPosts(): readonly Post[] {
+  if (buildPosts) {
+    return buildPosts;
+  }
+
+  const posts = readPosts(postsDirectory).sort((first, second) =>
+    second.date.localeCompare(first.date) ||
+    first.title.localeCompare(second.title, "en", { sensitivity: "base" })
+  );
+
+  if (process.env.NODE_ENV === "production") {
+    buildPosts = posts;
+  }
+
+  return posts;
+}
+
+export function getPostsByCategory(category: string): readonly Post[] {
+  return getAllPosts().filter((post) => post.categories.includes(category));
+}
+
+export function getPost(category: string, slug: string): Post | undefined {
+  return getAllPosts().find((post) => post.slug === slug && post.categories.includes(category));
+}

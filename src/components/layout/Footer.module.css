@@ -1,0 +1,13 @@
+.global {
+  background-color: var(--color-footer);
+  border-top: var(--border-width) solid var(--color-border);
+  padding: var(--space-10) var(--layout-gutter) var(--space-15);
+  display: flex;
+  justify-content: center;
+}
+
+.copyright {
+  color: var(--color-footer-text);
+  font-size: var(--font-size-small);
+  text-align: center;
+}

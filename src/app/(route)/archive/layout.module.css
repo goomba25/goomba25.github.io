@@ -1,0 +1,19 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--layout-gutter);
+}
+
+.content {
+  min-inline-size: 0;
+}
+
+/* 두 열에서는 카테고리 목록을 항상 표시하고 접기 버튼을 숨깁니다. */
+@media (min-width: 48rem) {
+  .layout {
+    --archive-disclosure-display: none;
+    --archive-categories-display: block;
+    grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
+    gap: var(--layout-sidebar-gap);
+  }
+}

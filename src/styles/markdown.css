@@ -1,95 +1,194 @@
 .markdown {
-  line-height: 1.75;
-  font-size: 1rem;
+  max-inline-size: var(--layout-reading-width);
+  font-size: var(--font-size-reading);
+  line-height: var(--line-height-reading);
+  overflow-wrap: anywhere;
   word-break: keep-all;
 }
 
-/* 제목 ---------------------------------- */
-.markdown h1,
-.markdown h2,
-.markdown h3,
-.markdown h4,
-.markdown h5,
+.markdown > :first-child {
+  margin-block-start: 0;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: var(--space-8) var(--space-3);
+  text-wrap: balance;
+}
+
+.markdown h1 { font-size: var(--font-size-page-title); }
+.markdown h2 {
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-heading);
+}
+.markdown h3 { font-size: var(--font-size-title); }
+.markdown h4 { font-size: var(--font-size-subtitle); }
+.markdown h5 { font-size: var(--font-size-body); }
 .markdown h6 {
-  font-weight: bold;
-  margin-top: 2.2rem;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
 }
 
-.markdown h1 { font-size: 2rem; }
-.markdown h2 { font-size: 1.6rem; }
-.markdown h3 { font-size: 1.3rem; }
-.markdown h4 { font-size: 1.15rem; }
-.markdown h5 { font-size: 1rem; }
-.markdown h6 { font-size: 0.9rem; }
-
-/* 문단 ---------------------------------- */
-.markdown p {
-  margin: 1rem 0;
+.markdown :is(p, ul, ol) {
+  margin-block: var(--space-4);
 }
 
-/* 리스트 --------------------------------- */
-.markdown ul,
-.markdown ol {
-  margin: 1rem 0;
-  padding-left: 1.6rem;
+.markdown a {
+  text-decoration-thickness: var(--border-width);
 }
 
-.markdown li {
-  margin: 0.35rem 0;
+.markdown strong {
+  font-weight: var(--font-weight-bold);
 }
 
-/* 인용문 -------------------------------- */
+.markdown em {
+  font-style: italic;
+}
+
+.markdown del {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.markdown :is(ul, ol) {
+  padding-inline-start: var(--space-6);
+}
+
+.markdown li + li {
+  margin-block-start: var(--space-1);
+}
+
+.markdown li > :is(ul, ol, p) {
+  margin-block: var(--space-2);
+}
+
+.markdown .contains-task-list {
+  list-style: none;
+  padding-inline-start: var(--space-3);
+}
+
+.markdown .task-list-item input[type="checkbox"] {
+  margin-inline: 0 var(--space-2);
+  accent-color: var(--color-link);
+}
+
 .markdown blockquote {
-  margin: 1.5rem 0;
-  padding: 0.8rem 1rem;
-  border-left: 4px solid;
-  opacity: 0.9;
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: var(--border-emphasis) solid var(--color-quote-border);
+  background-color: var(--color-quote-background);
 }
 
-/* 인라인 코드 */
+.markdown blockquote > :first-child { margin-block-start: 0; }
+.markdown blockquote > :last-child { margin-block-end: 0; }
+
+.markdown hr {
+  margin-block: var(--space-8);
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
 .markdown :not(pre) > code {
-  padding: 0.15rem 0.35rem;
-  border-radius: 5px;
-  font-size: 0.9rem;
+  padding: 0 var(--space-1);
+  background-color: var(--color-code-background);
+  color: var(--color-code-text);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-/* 표 -------------------------------------- */
+.markdown pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+  background-color: var(--color-code-background);
+  color: var(--color-code-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-code);
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Shiki는 빌드 시 양쪽 토큰을 HTML에 넣습니다. 일반 UI 팔레트는 themes.css에서 관리합니다. */
+.markdown pre.shiki span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+
+:root[data-theme="dark"] .markdown pre.shiki span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+
+.markdown .markdown-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.markdown :is(pre, .markdown-table-scroll):focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
 .markdown table {
-  width: 100%;
+  inline-size: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 0.95rem;
+  border-style: hidden;
+  font-size: var(--font-size-small);
 }
 
-.markdown th,
-.markdown td {
-  padding: 0.75rem;
-  border: 1px solid;
+.markdown :is(th, td) {
+  min-inline-size: var(--space-15);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  vertical-align: top;
 }
 
 .markdown th {
-  font-weight: 600;
-  text-align: left;
+  background-color: var(--color-table-header);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* 이미지 ---------------------------------- */
+.markdown th:not([align]) { text-align: start; }
+
 .markdown img {
-  max-width: 100%;
-  border-radius: 8px;
-  margin: 1.2rem 0;
+  display: block;
+  height: auto;
+  max-inline-size: 100%;
+  margin-block: var(--space-5);
+  border-radius: var(--radius-medium);
 }
 
-/* 링크 ----------------------------------- */
-.markdown a {
+.markdown [data-footnotes] {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width) solid var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.markdown [data-footnotes] h2 {
+  margin-block-start: 0;
+  padding-block-end: 0;
+  border: 0;
+  font-size: var(--font-size-subtitle);
+}
+
+.markdown :is([data-footnote-ref], [data-footnote-backref]) {
+  text-decoration: none;
+}
+
+.markdown :is([data-footnote-ref], [data-footnote-backref]):hover {
   text-decoration: underline;
-  font-weight: 500;
-}
-
-/* HR -------------------------------------- */
-.markdown hr {
-  margin: 2rem 0;
-  border: none;
-  border-top: 1px solid;
 }

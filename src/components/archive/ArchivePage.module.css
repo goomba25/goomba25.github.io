@@ -1,0 +1,6 @@
+.noPostsMessage {
+  margin-top: var(--space-8);
+  color: var(--color-muted);
+  font-size: var(--font-size-subtitle);
+  text-align: center;
+}

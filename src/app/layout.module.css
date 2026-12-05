@@ -1,0 +1,29 @@
+.shell {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--layout-section-spacing) var(--layout-gutter);
+  overflow-wrap: anywhere;
+}
+
+.skipLink {
+  position: absolute;
+  z-index: var(--z-floating);
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--layout-gutter);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-background);
+  border-radius: var(--radius-small);
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+}

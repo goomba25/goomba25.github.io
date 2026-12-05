@@ -1,0 +1,25 @@
+.postList {
+  list-style: none;
+  padding: 0;
+}
+
+.postItem {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.postTitle {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.postDate {
+  color: var(--color-muted);
+  margin-top: var(--space-1);
+}
+
+.postExcerpt {
+  margin-top: 0;
+}

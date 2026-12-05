@@ -1,0 +1,39 @@
+:root {
+  /* 0.25rem 단위의 간격, 숫자는 기본 간격의 배수 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-15: 3.75rem;
+
+  /* 페이지 전체 너비에 좌우 여백 포함 */
+  --layout-max-width: 75rem;
+  --layout-reading-width: 52rem; /* 기술 문서 본문의 최대 너비 */
+  --layout-gutter: var(--space-4);
+  --layout-sidebar-width: 15.625rem;
+  --layout-sidebar-gap: var(--space-8);
+  --layout-header-height: 7.5rem;
+  --layout-section-spacing: var(--space-8);
+  --control-size: 2.5rem;
+
+  --border-width: 1px;
+  --border-emphasis: 4px;
+  --radius-small: 0.25rem;
+  --radius-medium: 0.5rem;
+  --radius-round: 50%;
+  --shadow-floating: 0 2px 6px var(--color-shadow);
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --transition-fast: 150ms ease-out;
+  --z-floating: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+  }
+}

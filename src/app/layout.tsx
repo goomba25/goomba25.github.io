@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import Header from "@/app/_components/Header";
-import Footer from "@/app/_components/Footer";
-import ScrollToTopButton from "@/app/_components/ScrollToTopButton"
+import { site } from "@/config/site";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
+import { themeInitializationScript } from "@/lib/theme";
 import "@/styles/globals.css";
-import styles from "@/styles/_layouts/layout.module.css"
+import styles from "./layout.module.css";
 
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Goomba's Pages",
-  description: "Goomba's Github pages, using NextJS",
+  title: site.title,
+  description: site.description,
   icons: {
     icon: "/favicon.ico",
   },
@@ -22,10 +22,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    // The theme script sets root attributes before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+      </head>
+      <body className={styles.shell}>
+        <a className={styles.skipLink} href="#main-content">Skip to content</a>
         <Header />
-        <main className={styles.main}>{children}</main>
+        <main className={styles.main} id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <ScrollToTopButton />
       </body>
