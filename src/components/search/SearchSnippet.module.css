@@ -1,0 +1,28 @@
+.context {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-search-context);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  overflow-wrap: anywhere;
+}
+
+.context p {
+  margin: 0;
+}
+
+.snippet {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-small);
+}
+
+.snippet p + p {
+  margin-block-start: var(--space-1);
+}
+
+.match {
+  background-color: var(--color-search-match-background);
+  color: var(--color-search-match-text);
+  border-radius: var(--radius-small);
+}

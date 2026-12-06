@@ -1,25 +1,44 @@
 .postList {
-  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .postItem {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background-color: var(--color-card);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-small);
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
+  border-radius: var(--radius-medium);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.postItem:hover,
+.postItem:focus-within {
+  background-color: var(--color-hover);
+  border-color: var(--color-control-border);
 }
 
 .postTitle {
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-bold);
+  margin: 0;
+  font-size: var(--font-size-heading);
+  word-break: keep-all;
 }
 
-.postDate {
-  color: var(--color-muted);
-  margin-top: var(--space-1);
+.postTitle a {
+  color: var(--color-heading);
+  text-decoration-color: var(--color-link);
+  text-decoration-thickness: var(--border-width);
+}
+
+.postTitle a:is(:hover, :focus-visible) {
+  color: var(--color-link-hover);
 }
 
 .postExcerpt {
-  margin-top: 0;
+  margin: 0;
+  color: var(--color-muted);
 }

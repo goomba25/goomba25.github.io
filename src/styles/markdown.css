@@ -192,3 +192,42 @@
 .markdown :is([data-footnote-ref], [data-footnote-backref]):hover {
   text-decoration: underline;
 }
+
+.markdown :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.markdown :is(h1, h2, h3, h4, h5, h6):target) {
+    scroll-behavior: smooth;
+  }
+}
+
+.markdown .markdown-copy-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-inline-size: 100%;
+  margin-block: var(--space-6);
+  background-color: var(--color-code-background);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.markdown .markdown-copy-code:first-child {
+  margin-block-start: 0;
+}
+
+.markdown .markdown-copy-toolbar {
+  grid-area: 1 / 2;
+  align-self: start;
+  padding-block-start: var(--space-2);
+  padding-inline-end: var(--space-2);
+}
+
+.markdown .markdown-copy-code > pre {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+}

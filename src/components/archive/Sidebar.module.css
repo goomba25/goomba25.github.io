@@ -78,7 +78,7 @@
 
 .group a:hover {
   color: var(--color-link-hover);
-  background-color: var(--color-background);
+  background-color: var(--color-hover);
 }
 
 .group a[aria-current] {
@@ -86,4 +86,9 @@
   background-color: var(--color-background);
   font-weight: var(--font-weight-bold);
   box-shadow: inset var(--focus-width) 0 var(--color-selected);
+}
+
+.search {
+  padding: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
 }

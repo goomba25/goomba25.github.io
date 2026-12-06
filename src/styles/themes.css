@@ -1,25 +1,34 @@
-/* Light Theme */
+/* 밝은 테마 */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-background: #ffffff; /* 페이지와 기본 카드 배경 */
+  --color-background: #ffffff; /* 페이지 전체 배경 */
+  --color-surface: #f8fafc; /* 헤더·사이드바·푸터의 보조 배경 */
+  --color-card: var(--color-background); /* 게시글 카드 배경 */
+  --color-category: #eef2f7; /* 카테고리 태그 배경 */
+  --color-category-text: #174fa3; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
+  --color-search-match-background: #fef0bc; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #53350b; /* 검색 일치 부분의 글자 */
+  --color-hover: #f1f5f9; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
   --color-text: #263244; /* 본문과 일반 UI 텍스트 */
   --color-heading: #172133; /* 제목과 사이트 이름 */
-  --color-muted: #526176; /* 날짜, 보조 설명, 내비게이션 */
-  --color-link: #174fa3; /* 기본 링크 */
+  --color-muted: #596579; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
+  --color-accent: #174fa3; /* 버튼과 선택 표시의 강조색 */
+  --color-link: var(--color-accent); /* 기본 링크 색상 */
   --color-link-hover: #103d81; /* 링크에 포인터를 올린 상태 */
   --color-link-active: #0a2c61; /* 링크를 누르는 상태 */
-  --color-header: #f8fafc; /* 헤더 배경 */
-  --color-sidebar: #f1f5f9; /* 사이드바 배경 */
-  --color-footer: #eef2f7; /* 푸터 배경 */
-  --color-footer-text: #475569; /* 푸터 저작권 문구 */
-  --color-border: #cbd5e1; /* 카드, 구분선, 표 테두리 */
+  --color-header: var(--color-surface); /* 헤더 배경 */
+  --color-sidebar: var(--color-surface); /* 사이드바 배경 */
+  --color-footer: var(--color-surface); /* 푸터 배경 */
+  --color-footer-text: var(--color-muted); /* 푸터 저작권 문구 */
+  --color-border: #d0d7de; /* 카드, 구분선, 표의 일반 테두리 */
   --color-control-border: #748398; /* 페이지 이동 컨트롤의 경계 */
-  --color-button: #174fa3; /* 맨 위로 이동 버튼 배경 */
+  --color-button: var(--color-accent); /* 맨 위로 이동 버튼 배경 */
   --color-button-hover: #103d81; /* 버튼에 포인터를 올린 상태 */
   --color-button-active: #0a2c61; /* 버튼을 누르는 상태 */
   --color-button-text: #ffffff; /* 버튼과 선택된 페이지 번호의 글자 */
-  --color-selected: #174fa3; /* 선택된 페이지 번호의 배경과 경계 */
+  --color-selected: var(--color-accent); /* 선택된 항목의 배경과 경계 */
   --color-focus: #6b37b3; /* 키보드 포커스 외곽선 */
   --color-table-header: #eef2f7; /* Markdown 표 머리글 배경 */
   --color-quote-background: #f1f5f9; /* Markdown 인용문 배경 */
@@ -29,27 +38,36 @@
   --color-shadow: #17213324; /* 떠 있는 버튼의 그림자 */
 }
 
-/* Dark Theme */
+/* 어두운 테마 */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #111827; /* 페이지와 기본 카드 배경 */
+  --color-background: #111827; /* 페이지 전체 배경 */
+  --color-surface: #192336; /* 헤더·사이드바·푸터의 보조 배경 */
+  --color-card: var(--color-background); /* 게시글 카드 배경 */
+  --color-category: #23324a; /* 카테고리 태그 배경 */
+  --color-category-text: #a1c9ff; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
+  --color-search-match-background: #53431a; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #fff0bb; /* 검색 일치 부분의 글자 */
+  --color-hover: #1e293b; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
   --color-text: #e2e8f0; /* 본문과 일반 UI 텍스트 */
   --color-heading: #f1f5f9; /* 제목과 사이트 이름 */
-  --color-muted: #aebbd0; /* 날짜, 보조 설명, 내비게이션 */
-  --color-link: #a1c9ff; /* 기본 링크 */
+  --color-muted: #aebed0; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
+  --color-accent: #a1c9ff; /* 버튼과 선택 표시의 강조색 */
+  --color-link: var(--color-accent); /* 기본 링크 색상 */
   --color-link-hover: #c1dcff; /* 링크에 포인터를 올린 상태 */
   --color-link-active: #dbeaff; /* 링크를 누르는 상태 */
-  --color-header: #182233; /* 헤더 배경 */
-  --color-sidebar: #1b283b; /* 사이드바 배경 */
-  --color-footer: #182233; /* 푸터 배경 */
-  --color-footer-text: #bac8da; /* 푸터 저작권 문구 */
-  --color-border: #42536b; /* 카드, 구분선, 표 테두리 */
+  --color-header: var(--color-surface); /* 헤더 배경 */
+  --color-sidebar: var(--color-surface); /* 사이드바 배경 */
+  --color-footer: var(--color-surface); /* 푸터 배경 */
+  --color-footer-text: var(--color-muted); /* 푸터 저작권 문구 */
+  --color-border: #334155; /* 카드, 구분선, 표의 일반 테두리 */
   --color-control-border: #8394af; /* 페이지 이동 컨트롤의 경계 */
-  --color-button: #a1c9ff; /* 맨 위로 이동 버튼 배경 */
+  --color-button: var(--color-accent); /* 맨 위로 이동 버튼 배경 */
   --color-button-hover: #c1dcff; /* 버튼에 포인터를 올린 상태 */
   --color-button-active: #dbeaff; /* 버튼을 누르는 상태 */
   --color-button-text: #142139; /* 버튼과 선택된 페이지 번호의 글자 */
-  --color-selected: #a1c9ff; /* 선택된 페이지 번호의 배경과 경계 */
+  --color-selected: var(--color-accent); /* 선택된 항목의 배경과 경계 */
   --color-focus: #e2b5ff; /* 키보드 포커스 외곽선 */
   --color-table-header: #23324a; /* Markdown 표 머리글 배경 */
   --color-quote-background: #1b283b; /* Markdown 인용문 배경 */

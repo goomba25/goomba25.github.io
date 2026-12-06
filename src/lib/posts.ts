@@ -24,14 +24,19 @@ function readPosts(directory: string): Post[] {
 
 function parsePost(filePath: string): Post {
   const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
-  const { title, date, excerpt, categories } = data;
+  const { title, date, excerpt, categories }: Record<string, unknown> = data;
   const relativePath = path.relative(postsDirectory, filePath);
 
   if (typeof title !== "string") {
     throw new Error(`Missing or invalid title in ${relativePath}`);
   }
 
-  const parsedDate = date ? new Date(date) : undefined;
+  let parsedDate: Date | undefined;
+  if (date) {
+    if (date instanceof Date) parsedDate = date;
+    else if (typeof date === "string" || typeof date === "number") parsedDate = new Date(date);
+    else throw new Error(`Invalid date in ${relativePath}`);
+  }
 
   if (parsedDate && Number.isNaN(parsedDate.getTime())) {
     throw new Error(`Invalid date in ${relativePath}`);
@@ -70,6 +75,19 @@ export function getPostsByCategory(category: string): readonly Post[] {
   return getAllPosts().filter((post) => post.categories.includes(category));
 }
 
-export function getPost(category: string, slug: string): Post | undefined {
-  return getAllPosts().find((post) => post.slug === slug && post.categories.includes(category));
+export function getPostWithNeighbors(category: string, slug: string) {
+  const seen = new Set<string>();
+  const posts = getPostsByCategory(category).filter((post) => {
+    if (seen.has(post.slug)) return false;
+    seen.add(post.slug);
+    return true;
+  });
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index < 0) return undefined;
+
+  return {
+    post: posts[index],
+    previous: posts[index + 1],
+    next: posts[index - 1],
+  };
 }

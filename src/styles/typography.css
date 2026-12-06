@@ -11,9 +11,12 @@
   --font-size-title: 1.25rem;
   --font-size-heading: 1.5rem;
   --font-size-page-title: 2rem;
+  --font-size-feature-title: clamp(var(--font-size-page-title), 4vw, 2.75rem); /* 프로필 제목 */
+  --font-size-post-title: clamp(1.375rem, calc(1.05rem + 1.2vw), 1.75rem); /* 게시글 상세 제목, 22–28px */
   --font-size-reading: 1.0625rem; /* 게시글 본문 글자 크기 */
 
   --font-weight-normal: 400;
+  --font-weight-category: var(--font-weight-normal); /* 게시글 목록과 상세의 카테고리 태그 굵기 */
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --line-height-tight: 1.3;

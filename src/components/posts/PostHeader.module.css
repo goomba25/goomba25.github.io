@@ -1,0 +1,37 @@
+.header {
+  max-inline-size: var(--layout-reading-width);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-block-end: var(--space-5);
+  margin-block-end: var(--space-8);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--font-size-post-title);
+  line-height: var(--line-height-tight);
+  word-break: keep-all;
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-reading);
+  line-height: var(--line-height-reading);
+}
+
+.header time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.header time svg {
+  flex: none;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+}

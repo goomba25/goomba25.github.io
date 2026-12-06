@@ -41,7 +41,7 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem(themeStorageKey, next);
     } catch {
-      // The selection still applies for the current page session.
+      // 저장에 실패해도 현재 페이지에서는 선택한 테마를 적용합니다.
     }
   }
 

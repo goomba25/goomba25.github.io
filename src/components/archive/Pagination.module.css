@@ -1,25 +1,47 @@
 .pagination {
-  margin-top: var(--space-8);
+  margin-block-start: var(--space-6);
 }
 
-.pagination_list {
+.list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  justify-content: center;
+  align-items: center;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-.pagination_link {
-  display: block;
-  padding: var(--space-2) var(--space-4);
+.list :is(a, span) {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--control-size);
+  min-block-size: var(--control-size);
+  padding-inline: var(--space-2);
+  color: var(--color-link);
   border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
 }
 
-.pagination_link.active {
+.list a:hover {
+  background-color: var(--color-hover);
+  color: var(--color-link-hover);
+}
+
+.list a:active {
+  color: var(--color-link-active);
+}
+
+.list a[aria-current="page"] {
   border-color: var(--color-selected);
   background-color: var(--color-selected);
   color: var(--color-button-text);
+}
+
+.list span[aria-disabled="true"] {
+  border-color: var(--color-border);
+  color: var(--color-muted);
 }
