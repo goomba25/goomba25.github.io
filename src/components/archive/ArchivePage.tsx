@@ -23,16 +23,19 @@ export default function ArchivePage({
   category,
 }: ArchivePageProps) {
   return (
-    <div>
-      <h1>{title} ({totalPosts})</h1>
-      {category !== undefined && totalPosts === 0 ? (
-        <p className={styles.noPostsMessage}>No Post.</p>
+    <>
+      <header className={styles.header}>
+        <h1>{title}</h1>
+        <p>{totalPosts} {totalPosts === 1 ? "post" : "posts"}</p>
+      </header>
+      {totalPosts === 0 ? (
+        <p className={styles.empty}>No posts yet.</p>
       ) : (
         <>
           <PostList posts={posts} category={category} />
           <Pagination currentPage={page} pageCount={pageCount} basePath={basePath} />
         </>
       )}
-    </div>
+    </>
   );
 }

@@ -78,7 +78,7 @@
 
 .group a:hover {
   color: var(--color-link-hover);
-  background-color: var(--color-background);
+  background-color: var(--color-hover);
 }
 
 .group a[aria-current] {

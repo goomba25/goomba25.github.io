@@ -8,39 +8,37 @@ interface PaginationProps {
 }
 
 export default function Pagination({ currentPage, pageCount, basePath }: PaginationProps) {
+  if (pageCount <= 1) {
+    return null;
+  }
+
   const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1);
   const getHref = (page: number) => `${basePath}/page/${page}`;
 
   return (
-    <nav className={styles.pagination}>
-      <ul className={styles.pagination_list}>
-        {currentPage > 1 && (
-          <li>
-            <Link href={getHref(currentPage - 1)} className={styles.pagination_link}>
-              〈
-            </Link>
-          </li>
-        )}
+    <nav aria-label="Pagination" className={styles.pagination}>
+      <ul className={styles.list}>
+        <li>
+          {currentPage > 1 ? (
+            <Link href={getHref(currentPage - 1)} rel="prev">Previous</Link>
+          ) : (
+            <span role="link" aria-disabled="true">Previous</span>
+          )}
+        </li>
         {pageNumbers.map((page) => (
           <li key={page}>
-            <Link
-              href={getHref(page)}
-              aria-current={currentPage === page ? "page" : undefined}
-              className={currentPage === page
-                ? `${styles.pagination_link} ${styles.active}`
-                : styles.pagination_link}
-            >
+            <Link href={getHref(page)} aria-current={currentPage === page ? "page" : undefined}>
               {page}
             </Link>
           </li>
         ))}
-        {currentPage < pageCount && (
-          <li>
-            <Link href={getHref(currentPage + 1)} className={styles.pagination_link}>
-              〉
-            </Link>
-          </li>
-        )}
+        <li>
+          {currentPage < pageCount ? (
+            <Link href={getHref(currentPage + 1)} rel="next">Next</Link>
+          ) : (
+            <span role="link" aria-disabled="true">Next</span>
+          )}
+        </li>
       </ul>
     </nav>
   );

@@ -1,34 +1,31 @@
 import Link from "next/link";
+import PostMeta from "@/components/posts/PostMeta";
 import type { PostSummary } from "@/types/post";
 import styles from "./PostList.module.css";
 
 interface PostListProps {
   posts: readonly PostSummary[];
   category?: string;
+  headingLevel?: "h2" | "h3";
 }
 
-export default function PostList({ posts, category }: PostListProps) {
+export default function PostList({ posts, category, headingLevel: Heading = "h2" }: PostListProps) {
   return (
     <ul className={styles.postList}>
       {posts.map((post) => {
         const linkCategory = category ?? post.categories[0];
 
         return (
-          <li key={`${post.categories[0]}/${post.slug}`} className={styles.postItem}>
-            {linkCategory ? (
-              <Link href={`/archive/${linkCategory}/${post.slug}`} className={styles.postTitle}>
-                {post.title}
-              </Link>
-            ) : (
-              <span className={styles.postTitle}>{post.title}</span>
-            )}
-            <p className={styles.postDate}>{new Date(post.date).toLocaleDateString()}</p>
-            <p className={styles.postExcerpt}>{post.excerpt}</p>
-            <ul>
-              {post.categories.map((postCategory) => (
-                <li key={postCategory}>{postCategory}</li>
-              ))}
-            </ul>
+          <li key={`${linkCategory}/${post.slug}`}>
+            <article className={styles.postItem}>
+              <PostMeta date={post.date} categories={post.categories} />
+              <Heading className={styles.postTitle}>
+                {linkCategory ? (
+                  <Link href={`/archive/${linkCategory}/${post.slug}`}>{post.title}</Link>
+                ) : post.title}
+              </Heading>
+              {post.excerpt.trim() && <p className={styles.postExcerpt}>{post.excerpt}</p>}
+            </article>
           </li>
         );
       })}

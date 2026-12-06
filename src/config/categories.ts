@@ -4,7 +4,7 @@ export const categoryGroups = [
     items: [
       { name: "C/C++", slug: "cpp", displayName: "C/C++" },
       { name: "STL", slug: "stl", displayName: "STL & Data Structure" },
-      { name: "System Design", slug: "system", displayName: "Sytem Design" },
+      { name: "System Design", slug: "system", displayName: "System Design" },
       { name: "Algorithm", slug: "algorithm", displayName: "Coding Test & Algorithm" },
     ],
   },

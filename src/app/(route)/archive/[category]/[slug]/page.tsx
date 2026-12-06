@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import PostHeader from "@/components/posts/PostHeader";
 import { renderMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPost } from "@/lib/posts";
 
@@ -23,15 +24,7 @@ export default async function PostPage({
 
   return (
     <article>
-      <h1>{post.title}</h1>
-      <div>
-        <time>{new Date(post.date).toLocaleDateString()}</time>
-        <ul>
-          {post.categories.map((category) => (
-            <li key={category}>{category}</li>
-          ))}
-        </ul>
-      </div>
+      <PostHeader {...post} />
       <div className="markdown">{content}</div>
     </article>
   );
