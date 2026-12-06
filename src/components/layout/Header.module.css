@@ -43,6 +43,13 @@
   text-decoration: none;
 }
 
+.nav_link[aria-current] {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--focus-width);
+  text-underline-offset: var(--space-1);
+}
+
 .page_name:hover,
 .nav_link:hover {
   color: var(--color-link-hover);
