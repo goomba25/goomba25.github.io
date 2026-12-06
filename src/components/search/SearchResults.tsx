@@ -7,17 +7,17 @@ import PostList from "@/components/archive/PostList";
 import { getPostHref } from "@/lib/post-path";
 import { getPageCount, getPageItems } from "@/lib/pagination";
 import SearchSnippet, { HighlightedText } from "./SearchSnippet";
-import { findPosts, getSearchDetails, getSearchTerms, readSearchPage, searchHref, type SearchPost } from "@/lib/search";
+import { findPosts, getSearchDetails, getSearchTerms, isSearchIndex, readSearchPage, searchHref, type SearchPost } from "@/lib/search";
 import styles from "@/components/archive/ArchivePage.module.css";
 
 let indexRequest: Promise<SearchPost[]> | undefined;
 
 function loadIndex() {
-  indexRequest ??= fetch("/search/index.json").then(async (response) => {
+  indexRequest ??= fetch("/search/index.json", { cache: "no-cache" }).then(async (response) => {
     if (!response.ok) throw new Error("Search index unavailable");
     const posts: unknown = await response.json();
-    if (!Array.isArray(posts)) throw new Error("Invalid search index");
-    return posts as SearchPost[];
+    if (!isSearchIndex(posts)) throw new Error("Invalid search index");
+    return posts;
   }).catch((error: unknown) => {
     indexRequest = undefined;
     throw error;

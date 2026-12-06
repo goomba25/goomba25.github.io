@@ -17,7 +17,7 @@ export function applyTheme(preference: ThemePreference, systemIsDark = false): R
   return resolved;
 }
 
-// The parser runs this synchronously in <head>, before it reaches the body.
+// 브라우저는 본문을 파싱하기 전에 <head>에서 이 스크립트를 동기적으로 실행합니다.
 export const themeInitializationScript = `(() => {
   const options = ${JSON.stringify(themePreferences)};
   let preference = ${JSON.stringify(defaultTheme)};
@@ -25,7 +25,7 @@ export const themeInitializationScript = `(() => {
     const saved = localStorage.getItem(${JSON.stringify(themeStorageKey)});
     if (options.includes(saved)) preference = saved;
   } catch {
-    // Private or restricted contexts can block access to localStorage.
+    // 시크릿 모드나 제한된 환경에서는 localStorage에 접근하지 못할 수 있습니다.
   }
   const root = document.documentElement;
   root.dataset.themePreference = preference;

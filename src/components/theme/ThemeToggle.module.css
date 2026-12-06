@@ -53,7 +53,7 @@
   border-color: var(--color-link-hover);
 }
 
-/* Match the palette applied in <head> before hydration. */
+/* 하이드레이션 전에 <head>에서 적용한 테마와 일치시킵니다. */
 :global(html[data-theme="dark"]) .track::before {
   transform: translateX(100%);
 }

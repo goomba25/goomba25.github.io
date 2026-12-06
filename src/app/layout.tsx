@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // The theme script sets root attributes before React hydrates.
+    // 테마 스크립트는 React 하이드레이션 전에 루트 요소의 속성을 설정합니다.
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />

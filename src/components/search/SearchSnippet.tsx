@@ -46,11 +46,14 @@ export default function SearchSnippet({ details, href, terms }: {
   const hasBodyMatch = locations.includes("Body");
   const labels = locations.filter((label) => label !== "Title" && label !== "Body" && !(hasBodyMatch && label === "Heading"));
 
+  const showHeading = !hasBodyMatch && !snippets.some(({ section }) => section === heading) ? heading : undefined;
+  if (labels.length === 0 && snippets.length === 0 && !showHeading) return null;
+
   return (
     <div className={styles.context}>
       {labels.length > 0 && <p>Matches in {labels.join(", ")}</p>}
-      {!hasBodyMatch && heading && !snippets.some(({ section }) => section === heading) && (
-        <p><SectionLink section={heading} href={href} terms={terms} /></p>
+      {showHeading && (
+        <p><SectionLink section={showHeading} href={href} terms={terms} /></p>
       )}
       {snippets.map(({ kind, text, section }, index) => (
         <div className={styles.snippet} key={index}>

@@ -69,7 +69,7 @@
   margin-inline-start: auto;
 }
 
-/* Match the archive sidebar’s desktop column. */
+/* 데스크톱에서 아카이브 사이드바의 열 너비와 맞춥니다. */
 @media (min-width: 48rem) {
   .inner {
     display: grid;

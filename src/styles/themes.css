@@ -1,4 +1,4 @@
-/* Light Theme */
+/* 밝은 테마 */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
@@ -10,7 +10,7 @@
   --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
   --color-search-match-background: #fef0bc; /* 검색 일치 부분의 배경 */
   --color-search-match-text: #53350b; /* 검색 일치 부분의 글자 */
-  --color-hover: #f1f5f9; /* 카드와 탐색 컨트롤의 Hover 배경 */
+  --color-hover: #f1f5f9; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
   --color-text: #263244; /* 본문과 일반 UI 텍스트 */
   --color-heading: #172133; /* 제목과 사이트 이름 */
   --color-muted: #596579; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
@@ -38,7 +38,7 @@
   --color-shadow: #17213324; /* 떠 있는 버튼의 그림자 */
 }
 
-/* Dark Theme */
+/* 어두운 테마 */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-background: #111827; /* 페이지 전체 배경 */
@@ -49,7 +49,7 @@
   --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
   --color-search-match-background: #53431a; /* 검색 일치 부분의 배경 */
   --color-search-match-text: #fff0bb; /* 검색 일치 부분의 글자 */
-  --color-hover: #1e293b; /* 카드와 탐색 컨트롤의 Hover 배경 */
+  --color-hover: #1e293b; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
   --color-text: #e2e8f0; /* 본문과 일반 UI 텍스트 */
   --color-heading: #f1f5f9; /* 제목과 사이트 이름 */
   --color-muted: #aebed0; /* 날짜, 요약, 내비게이션의 보조 텍스트 */

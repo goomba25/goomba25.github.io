@@ -62,7 +62,7 @@ export default function CopyButton(props: CopyButtonProps) {
         result = "success";
       }
     } catch {
-      // A browser may deny clipboard access even when the API exists.
+      // 클립보드 API를 지원하는 브라우저도 접근을 거부할 수 있습니다.
     } finally {
       pending.current = false;
     }

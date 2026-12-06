@@ -16,6 +16,29 @@ export interface SearchPost extends PostSummary {
   sections: SearchSection[];
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object";
+}
+
+function isSearchSection(value: unknown): value is SearchSection {
+  return isRecord(value) && (value.title === undefined || typeof value.title === "string")
+    && (value.id === undefined || typeof value.id === "string")
+    && Array.isArray(value.blocks) && value.blocks.every((block: unknown) =>
+      isRecord(block) && (block.kind === "Body" || block.kind === "Code") && typeof block.text === "string"
+    );
+}
+
+export function isSearchIndex(value: unknown): value is SearchPost[] {
+  return Array.isArray(value) && value.every((post: unknown) =>
+    isRecord(post) && typeof post.slug === "string" && typeof post.title === "string"
+    && typeof post.date === "string" && (!post.date || !Number.isNaN(Date.parse(post.date)))
+    && typeof post.excerpt === "string"
+    && Array.isArray(post.categories) && post.categories.length > 0
+    && post.categories.every((category: unknown) => typeof category === "string" && category.length > 0)
+    && Array.isArray(post.sections) && post.sections.every(isSearchSection)
+  );
+}
+
 export function searchHref(query: string, page = 1) {
   const params = new URLSearchParams({ q: query });
   if (page > 1) params.set("page", String(page));
@@ -37,13 +60,11 @@ function categoryNames(post: SearchPost) {
     const category = categories.find((item) => item.slug === slug);
     return category ? `${slug} ${category.name} ${category.displayName}` : slug;
   });
-
 }
 
 function searchFields(post: SearchPost) {
   const headings = post.sections.map(({ title }) => title ?? "").join(" ");
   const body = post.sections.flatMap(({ blocks }) => blocks.map(({ text }) => text)).join(" ");
-  // Each term is counted only in its highest-priority matching field.
   return [post.title, categoryNames(post).join(" "), post.excerpt, headings, body].map(normalize);
 }
 
@@ -68,7 +89,7 @@ export function findPosts(posts: readonly SearchPost[], query: string) {
     return [{ post, score }];
   });
 
-  // Stable sort keeps the index's existing publication order when scores tie.
+  // 점수가 같으면 안정 정렬로 인덱스의 기존 게시글 순서를 유지합니다.
   return matches.sort((a, b) => {
     for (const [index, count] of b.score.entries()) {
       if (count !== a.score[index]) return count - a.score[index];
@@ -80,7 +101,6 @@ export function findPosts(posts: readonly SearchPost[], query: string) {
 interface TextMatch {
   start: number;
   end: number;
-  term: string;
 }
 
 const segmenter = typeof Intl.Segmenter === "function"
@@ -91,7 +111,7 @@ export function matchText(text: string, terms: readonly string[]): TextMatch[] {
   const normalized = normalize(text);
   if (!terms.some((term) => normalized.includes(term))) return [];
 
-  // Normalization may expand a character. Map normalized indices back to original graphemes.
+  // 정규화로 문자 길이가 달라질 수 있으므로 정규화된 위치를 원문의 글자 단위로 되돌립니다.
   const starts: number[] = [];
   const ends: number[] = [];
   let offset = 0;
@@ -106,7 +126,7 @@ export function matchText(text: string, terms: readonly string[]): TextMatch[] {
   return terms.flatMap((term) => {
     const matches: TextMatch[] = [];
     for (let index = normalized.indexOf(term); index >= 0; index = normalized.indexOf(term, index + term.length)) {
-      matches.push({ start: starts[index], end: ends[index + term.length - 1], term });
+      matches.push({ start: starts[index], end: ends[index + term.length - 1] });
     }
     return matches;
   }).sort((a, b) => a.start - b.start || b.end - a.end);
