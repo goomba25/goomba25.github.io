@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Pagination from "@/components/archive/Pagination";
 import PostList from "@/components/archive/PostList";
+import { getPostHref } from "@/lib/post-path";
 import { getPageCount, getPageItems } from "@/lib/pagination";
 import SearchSnippet, { HighlightedText } from "./SearchSnippet";
 import { findPosts, getSearchDetails, getSearchTerms, readSearchPage, searchHref, type SearchPost } from "@/lib/search";
@@ -84,7 +85,7 @@ export default function SearchResults() {
               excerpt: <HighlightedText text={post.excerpt} terms={terms} />,
               extraContent: (
                 <SearchSnippet details={getSearchDetails(post, terms)} terms={terms}
-                  href={"/archive/" + post.categories[0] + "/" + post.slug} />
+                  href={getPostHref(post.categories[0], post.slug)} />
               ),
             })}
           />

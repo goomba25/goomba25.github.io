@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
+import PostNavigation from "@/components/posts/PostNavigation";
 import PostHeader from "@/components/posts/PostHeader";
 import TableOfContents from "@/components/posts/TableOfContents";
 import { renderMarkdown } from "@/lib/markdown";
-import { getAllPosts, getPost } from "@/lib/posts";
+import { getAllPosts, getPostWithNeighbors } from "@/lib/posts";
 
 export function generateStaticParams() {
   return getAllPosts().flatMap(({ categories, slug }) =>
@@ -15,12 +16,13 @@ export default async function PostPage({
 }: {
   params: { category: string; slug: string };
 }) {
-  const post = getPost(params.category, params.slug);
+  const entry = getPostWithNeighbors(params.category, params.slug);
 
-  if (!post) {
+  if (!entry) {
     notFound();
   }
 
+  const { post, previous, next } = entry;
   const { content, headings } = await renderMarkdown(post.content);
 
   return (
@@ -28,6 +30,7 @@ export default async function PostPage({
       <PostHeader {...post} />
       <TableOfContents headings={headings} />
       <div className="markdown">{content}</div>
+      <PostNavigation category={params.category} previous={previous} next={next} />
     </article>
   );
 }

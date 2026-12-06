@@ -70,6 +70,19 @@ export function getPostsByCategory(category: string): readonly Post[] {
   return getAllPosts().filter((post) => post.categories.includes(category));
 }
 
-export function getPost(category: string, slug: string): Post | undefined {
-  return getAllPosts().find((post) => post.slug === slug && post.categories.includes(category));
+export function getPostWithNeighbors(category: string, slug: string) {
+  const seen = new Set<string>();
+  const posts = getPostsByCategory(category).filter((post) => {
+    if (seen.has(post.slug)) return false;
+    seen.add(post.slug);
+    return true;
+  });
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index < 0) return undefined;
+
+  return {
+    post: posts[index],
+    previous: posts[index - 1],
+    next: posts[index + 1],
+  };
 }

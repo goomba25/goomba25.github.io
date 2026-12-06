@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PostMeta from "@/components/posts/PostMeta";
+import { getPostHref } from "@/lib/post-path";
 import type { PostSummary } from "@/types/post";
 import styles from "./PostList.module.css";
 
@@ -27,7 +28,7 @@ export default function PostList<Post extends PostSummary>({
               <PostMeta date={post.date} categories={post.categories} />
               <Heading className={styles.postTitle}>
                 {linkCategory ? (
-                  <Link href={`/archive/${linkCategory}/${post.slug}`}>{title}</Link>
+                  <Link href={getPostHref(linkCategory, post.slug)}>{title}</Link>
                 ) : title}
               </Heading>
               {post.excerpt.trim() && <p className={styles.postExcerpt}>{details?.excerpt ?? post.excerpt}</p>}
