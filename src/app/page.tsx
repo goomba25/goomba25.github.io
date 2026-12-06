@@ -10,7 +10,8 @@ export default function Home() {
     <div className={styles.profile}>
       <header className={styles.intro}>
         <h1>서한승 포트폴리오</h1>
-        <p>안녕하세요. 개발자 서한승입니다.</p>
+        <p>안녕하세요. <br/>
+          개발자 서한승입니다.</p>
       </header>
       {recentPosts.length > 0 && (
         <section aria-labelledby="recent-posts">

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import PostHeader from "@/components/posts/PostHeader";
+import TableOfContents from "@/components/posts/TableOfContents";
 import { renderMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPost } from "@/lib/posts";
 
@@ -20,11 +21,12 @@ export default async function PostPage({
     notFound();
   }
 
-  const content = await renderMarkdown(post.content);
+  const { content, headings } = await renderMarkdown(post.content);
 
   return (
     <article>
       <PostHeader {...post} />
+      <TableOfContents headings={headings} />
       <div className="markdown">{content}</div>
     </article>
   );

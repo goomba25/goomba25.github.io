@@ -1,8 +1,10 @@
 import rehypeShiki from "@shikijs/rehype";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import { rehypeHeadingAnchors, type Heading } from "./headings";
 
 export async function renderMarkdown(source: string) {
+  const headings: Heading[] = [];
   const { content } = await compileMDX({
     source,
     components: {
@@ -16,7 +18,7 @@ export async function renderMarkdown(source: string) {
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [[rehypeShiki, {
+        rehypePlugins: [[rehypeHeadingAnchors, headings], [rehypeShiki, {
           // 구문 강조 팔레트는 여기서 교체
           themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
           defaultColor: false,
@@ -31,5 +33,5 @@ export async function renderMarkdown(source: string) {
     },
   });
 
-  return content;
+  return { content, headings };
 }

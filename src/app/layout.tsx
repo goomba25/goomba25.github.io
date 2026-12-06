@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/config/site";
+import { mainContentId, site } from "@/config/site";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
@@ -28,9 +28,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
       </head>
       <body className={styles.shell}>
-        <a className={styles.skipLink} href="#main-content">Skip to content</a>
+        <a className={styles.skipLink} href={`#${mainContentId}`}>Skip to content</a>
         <Header />
-        <main className={styles.main} id="main-content" tabIndex={-1}>{children}</main>
+        <main className={styles.main} id={mainContentId} tabIndex={-1}>{children}</main>
         <Footer />
         <ScrollToTopButton />
       </body>

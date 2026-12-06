@@ -192,3 +192,13 @@
 .markdown :is([data-footnote-ref], [data-footnote-backref]):hover {
   text-decoration: underline;
 }
+
+.markdown :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.markdown :is(h1, h2, h3, h4, h5, h6):target) {
+    scroll-behavior: smooth;
+  }
+}
