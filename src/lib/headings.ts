@@ -10,7 +10,7 @@ interface Expression {
   data?: { estree?: { body: Array<{ expression?: { type: string; value?: unknown } }> } };
 }
 
-interface MarkupNode extends Expression {
+export interface MarkupNode extends Expression {
   type: string;
   tagName?: string;
   name?: string | null;
@@ -29,7 +29,7 @@ function expressionText(expression: Expression) {
   return literal?.type === "Literal" ? literalText(literal.value) : undefined;
 }
 
-function property(node: MarkupNode, name: string) {
+export function markupProperty(node: MarkupNode, name: string) {
   const attribute = node.attributes?.find((entry) => entry.name === name);
   const value = attribute?.value ?? node.properties?.[name];
   return value && typeof value === "object" ? expressionText(value as Expression) : literalText(value);
@@ -42,7 +42,7 @@ function readText(node: MarkupNode): string {
   }
 
   const tag = node.tagName ?? node.name;
-  if (tag === "img") return property(node, "alt") ?? "";
+  if (tag === "img") return markupProperty(node, "alt") ?? "";
   if (tag === "br") return " ";
   return node.children?.map(readText).join("") ?? "";
 }
@@ -54,8 +54,8 @@ export function rehypeHeadingAnchors(headings: Heading[]) {
 
     function visit(node: MarkupNode, inFootnotes = false) {
       const tag = node.tagName ?? node.name ?? "";
-      const id = property(node, "id");
-      const legacyName = tag === "a" ? property(node, "name") : undefined;
+      const id = markupProperty(node, "id");
+      const legacyName = tag === "a" ? markupProperty(node, "name") : undefined;
       if (id) occupied.add(id);
       if (legacyName) occupied.add(legacyName);
 
