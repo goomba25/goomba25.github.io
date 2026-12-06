@@ -1,11 +1,6 @@
-import Sidebar from "@/components/archive/Sidebar";
-import styles from "./layout.module.css";
+import type { ReactNode } from "react";
+import ArchiveLayout from "@/components/archive/ArchiveLayout";
 
-export default function ArchiveLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className={styles.layout}>
-      <Sidebar />
-      <div className={styles.content}>{children}</div>
-    </div>
-  );
+export default function Layout({ children }: { children: ReactNode }) {
+  return <ArchiveLayout>{children}</ArchiveLayout>;
 }

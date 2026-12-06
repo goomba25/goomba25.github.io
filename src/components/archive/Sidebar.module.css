@@ -87,3 +87,8 @@
   font-weight: var(--font-weight-bold);
   box-shadow: inset var(--focus-width) 0 var(--color-selected);
 }
+
+.search {
+  padding: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+}

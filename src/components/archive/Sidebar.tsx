@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
+import SearchInput from "@/components/search/SearchInput";
 import { categories, categoryGroups } from "@/config/categories";
 import styles from "./Sidebar.module.css";
 
-export default function Sidebar() {
+export default function Sidebar({ search }: { search?: ReactNode }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const expanded = pathname !== null && openPath === pathname;
@@ -16,6 +17,7 @@ export default function Sidebar() {
 
   return (
     <aside className={styles.sidebar}>
+      <div className={styles.search}>{search ?? <SearchInput />}</div>
       <button
         className={styles.toggle}
         type="button"

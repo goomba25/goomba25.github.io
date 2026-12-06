@@ -35,7 +35,7 @@ export function markupProperty(node: MarkupNode, name: string) {
   return value && typeof value === "object" ? expressionText(value as Expression) : literalText(value);
 }
 
-function readText(node: MarkupNode): string {
+export function readMarkupText(node: MarkupNode): string {
   if (node.type === "text") return node.value ?? "";
   if (node.type === "mdxTextExpression" || node.type === "mdxFlowExpression") {
     return expressionText(node) ?? "";
@@ -44,7 +44,7 @@ function readText(node: MarkupNode): string {
   const tag = node.tagName ?? node.name;
   if (tag === "img") return markupProperty(node, "alt") ?? "";
   if (tag === "br") return " ";
-  return node.children?.map(readText).join("") ?? "";
+  return node.children?.map(readMarkupText).join("") ?? "";
 }
 
 export function rehypeHeadingAnchors(headings: Heading[]) {
@@ -68,7 +68,7 @@ export function rehypeHeadingAnchors(headings: Heading[]) {
 
     visit(root);
     for (const { node, level, id: explicitId } of candidates) {
-      const title = readText(node).replace(/\s+/g, " ").trim();
+      const title = readMarkupText(node).replace(/\s+/g, " ").trim();
       let id = explicitId;
       if (!id) {
         // JSX에서 실행 중 결정되는 ID와 spread는 작성자 설정을 우선합니다.

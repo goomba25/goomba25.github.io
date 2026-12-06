@@ -32,3 +32,8 @@
   margin: 0;
   font-size: var(--font-size-heading);
 }
+
+.search {
+  max-inline-size: var(--layout-sidebar-width);
+  margin-block-end: var(--space-6);
+}

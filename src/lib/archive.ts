@@ -1,14 +1,9 @@
 import { categories } from "@/config/categories";
 import { getAllPosts, getPostsByCategory } from "./posts";
-
-const postsPerPage = 5;
+import { getPageCount, getPageItems } from "./pagination";
 
 function getArchivePosts(category?: string) {
   return category === undefined ? getAllPosts() : getPostsByCategory(category);
-}
-
-function getPageCount(totalPosts: number): number {
-  return Math.ceil(totalPosts / postsPerPage);
 }
 
 export function getArchivePageNumbers(category?: string): number[] {
@@ -19,12 +14,11 @@ export function getArchivePageNumbers(category?: string): number[] {
 export function getArchivePage(page: number, category?: string) {
   const posts = getArchivePosts(category);
   const categoryName = categories.find(({ slug }) => slug === category)?.displayName;
-  const start = (page - 1) * postsPerPage;
 
   return {
     title: categoryName ?? category ?? "All Posts",
     totalPosts: posts.length,
-    posts: posts.slice(start, start + postsPerPage),
+    posts: getPageItems(posts, page),
     pageCount: getPageCount(posts.length),
     basePath: category === undefined ? "/archive" : `/archive/${category}`,
   };

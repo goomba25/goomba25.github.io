@@ -7,6 +7,9 @@
   --color-card: var(--color-background); /* 게시글 카드 배경 */
   --color-category: #eef2f7; /* 카테고리 태그 배경 */
   --color-category-text: #174fa3; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
+  --color-search-match-background: #fef0bc; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #53350b; /* 검색 일치 부분의 글자 */
   --color-hover: #f1f5f9; /* 카드와 탐색 컨트롤의 Hover 배경 */
   --color-text: #263244; /* 본문과 일반 UI 텍스트 */
   --color-heading: #172133; /* 제목과 사이트 이름 */
@@ -43,6 +46,9 @@
   --color-card: var(--color-background); /* 게시글 카드 배경 */
   --color-category: #23324a; /* 카테고리 태그 배경 */
   --color-category-text: #a1c9ff; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
+  --color-search-match-background: #53431a; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #fff0bb; /* 검색 일치 부분의 글자 */
   --color-hover: #1e293b; /* 카드와 탐색 컨트롤의 Hover 배경 */
   --color-text: #e2e8f0; /* 본문과 일반 UI 텍스트 */
   --color-heading: #f1f5f9; /* 제목과 사이트 이름 */

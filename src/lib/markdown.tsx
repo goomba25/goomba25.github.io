@@ -1,6 +1,6 @@
 import rehypeShiki from "@shikijs/rehype";
 import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
+import { markdownRemarkPlugins } from "./markdown-options";
 import type { ReactNode } from "react";
 import CopyButton from "@/components/posts/CopyButton";
 import { rehypeCopyControls } from "./copy-controls";
@@ -29,7 +29,7 @@ export async function renderMarkdown(source: string) {
     },
     options: {
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: markdownRemarkPlugins,
         rehypePlugins: [[rehypeHeadingAnchors, headings], [rehypeShiki, {
           // 구문 강조 팔레트는 여기서 교체
           themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },

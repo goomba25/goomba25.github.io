@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PostList from "@/components/archive/PostList";
+import SearchInput from "@/components/search/SearchInput";
 import { getAllPosts } from "@/lib/posts";
 import styles from "./profile.module.css";
 
@@ -13,6 +14,7 @@ export default function Home() {
         <p>안녕하세요. <br/>
           개발자 서한승입니다.</p>
       </header>
+      <div className={styles.search}><SearchInput /></div>
       {recentPosts.length > 0 && (
         <section aria-labelledby="recent-posts">
           <div className={styles.sectionHeader}>

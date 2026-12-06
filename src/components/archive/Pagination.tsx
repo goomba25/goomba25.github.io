@@ -4,16 +4,15 @@ import styles from "./Pagination.module.css";
 interface PaginationProps {
   currentPage: number;
   pageCount: number;
-  basePath: string;
+  getHref: (page: number) => string;
 }
 
-export default function Pagination({ currentPage, pageCount, basePath }: PaginationProps) {
+export default function Pagination({ currentPage, pageCount, getHref }: PaginationProps) {
   if (pageCount <= 1) {
     return null;
   }
 
   const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1);
-  const getHref = (page: number) => `${basePath}/page/${page}`;
 
   return (
     <nav aria-label="Pagination" className={styles.pagination}>

@@ -1,19 +1,25 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import PostMeta from "@/components/posts/PostMeta";
 import type { PostSummary } from "@/types/post";
 import styles from "./PostList.module.css";
 
-interface PostListProps {
-  posts: readonly PostSummary[];
+interface PostListProps<Post extends PostSummary> {
+  posts: readonly Post[];
+  renderDetails?: (post: Post) => { title?: ReactNode; excerpt?: ReactNode; extraContent?: ReactNode };
   category?: string;
   headingLevel?: "h2" | "h3";
 }
 
-export default function PostList({ posts, category, headingLevel: Heading = "h2" }: PostListProps) {
+export default function PostList<Post extends PostSummary>({
+  posts, category, headingLevel: Heading = "h2", renderDetails,
+}: PostListProps<Post>) {
   return (
     <ul className={styles.postList}>
       {posts.map((post) => {
         const linkCategory = category ?? post.categories[0];
+        const details = renderDetails?.(post);
+        const title = details?.title ?? post.title;
 
         return (
           <li key={`${linkCategory}/${post.slug}`}>
@@ -21,10 +27,11 @@ export default function PostList({ posts, category, headingLevel: Heading = "h2"
               <PostMeta date={post.date} categories={post.categories} />
               <Heading className={styles.postTitle}>
                 {linkCategory ? (
-                  <Link href={`/archive/${linkCategory}/${post.slug}`}>{post.title}</Link>
-                ) : post.title}
+                  <Link href={`/archive/${linkCategory}/${post.slug}`}>{title}</Link>
+                ) : title}
               </Heading>
-              {post.excerpt.trim() && <p className={styles.postExcerpt}>{post.excerpt}</p>}
+              {post.excerpt.trim() && <p className={styles.postExcerpt}>{details?.excerpt ?? post.excerpt}</p>}
+              {details?.extraContent}
             </article>
           </li>
         );

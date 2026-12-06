@@ -33,7 +33,7 @@ export default function ArchivePage({
       ) : (
         <>
           <PostList posts={posts} category={category} />
-          <Pagination currentPage={page} pageCount={pageCount} basePath={basePath} />
+          <Pagination currentPage={page} pageCount={pageCount} getHref={(number) => `${basePath}/page/${number}`} />
         </>
       )}
     </>
