@@ -34,7 +34,7 @@ function getCopyText(props: CopyButtonProps, button: HTMLButtonElement) {
 export default function CopyButton(props: CopyButtonProps) {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const [ready, setReady] = useState(false);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
   const pending = useRef(false);
   const mounted = useRef(false);
 

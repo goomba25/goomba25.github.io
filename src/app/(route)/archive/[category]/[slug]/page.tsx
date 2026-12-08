@@ -14,9 +14,10 @@ export function generateStaticParams() {
 export default async function PostPage({
   params,
 }: {
-  params: { category: string; slug: string };
+  params: Promise<{ category: string; slug: string }>;
 }) {
-  const entry = getPostWithNeighbors(params.category, params.slug);
+  const { category, slug } = await params;
+  const entry = getPostWithNeighbors(category, slug);
 
   if (!entry) {
     notFound();
@@ -30,7 +31,7 @@ export default async function PostPage({
       <PostHeader {...post} />
       <TableOfContents headings={headings} />
       <div className="markdown">{content}</div>
-      <PostNavigation category={params.category} previous={previous} next={next} />
+      <PostNavigation category={category} previous={previous} next={next} />
     </article>
   );
 }

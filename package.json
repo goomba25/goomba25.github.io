@@ -11,16 +11,16 @@
   "dependencies": {
     "@shikijs/rehype": "^3.23.0",
     "gray-matter": "^4.0.3",
-    "next": "^14.2.33",
-    "next-mdx-remote": "^5.0.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^16.5.1",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "~19.2.18",
+    "@types/react-dom": "~19.2.7",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.33",
     "typescript": "^5"

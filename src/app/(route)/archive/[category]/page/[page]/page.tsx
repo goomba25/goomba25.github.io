@@ -8,12 +8,12 @@ export function generateStaticParams() {
   );
 }
 
-export default function PaginatedCategory({
+export default async function PaginatedCategory({
   params,
 }: {
-  params: { category: string; page: string };
+  params: Promise<{ category: string; page: string }>;
 }) {
-  const { category } = params;
-  const page = Number(params.page);
+  const { category, page: pageParam } = await params;
+  const page = Number(pageParam);
   return <ArchivePage {...getArchivePage(page, category)} page={page} category={category} />;
 }
