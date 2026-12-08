@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import styles from "./CopyButton.module.css";
 
 type CopyButtonProps = { kind: "code" } | { kind: "heading"; headingId: string };
 type CopyStatus = "idle" | "success" | "error";
 const feedbackDuration = 2000;
+const subscribeToHydration = () => () => {};
+const getClientReady = () => true;
+const getServerReady = () => false;
 
 function CopyIcon({ kind, status }: { kind: CopyButtonProps["kind"]; status: CopyStatus }) {
   return (
@@ -33,14 +36,13 @@ function getCopyText(props: CopyButtonProps, button: HTMLButtonElement) {
 
 export default function CopyButton(props: CopyButtonProps) {
   const [status, setStatus] = useState<CopyStatus>("idle");
-  const [ready, setReady] = useState(false);
+  const ready = useSyncExternalStore(subscribeToHydration, getClientReady, getServerReady);
   const timer = useRef<number | undefined>(undefined);
   const pending = useRef(false);
   const mounted = useRef(false);
 
   useEffect(() => {
     mounted.current = true;
-    setReady(true);
     return () => {
       mounted.current = false;
       window.clearTimeout(timer.current);
