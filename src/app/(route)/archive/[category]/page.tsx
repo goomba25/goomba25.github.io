@@ -6,7 +6,7 @@ export function generateStaticParams() {
   return categories.map(({ slug }) => ({ category: slug }));
 }
 
-export default function CategoryArchive({ params }: { params: { category: string } }) {
-  const { category } = params;
+export default async function CategoryArchive({ params }: { params: Promise<{ category: string }> }) {
+  const { category } = await params;
   return <ArchivePage {...getArchivePage(1, category)} page={1} category={category} />;
 }

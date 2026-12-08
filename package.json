@@ -3,26 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "postbuild": "node scripts/export-post-assets.mjs"
   },
   "dependencies": {
     "@shikijs/rehype": "^3.23.0",
     "gray-matter": "^4.0.3",
-    "next": "^14.2.33",
-    "next-mdx-remote": "^5.0.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^16.5.1",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.33",
+    "@types/react": "~19.2.18",
+    "@types/react-dom": "~19.2.7",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^5"
   }
 }

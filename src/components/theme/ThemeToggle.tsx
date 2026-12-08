@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   applyTheme,
   darkSchemeQuery,
@@ -9,34 +9,42 @@ import {
 } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
+function subscribeToTheme(onChange: () => void) {
+  const root = document.documentElement;
+  const observer = new MutationObserver(onChange);
+  observer.observe(root, { attributeFilter: ["data-theme"] });
+  const media = window.matchMedia?.(darkSchemeQuery);
+  const preference = root.dataset.themePreference;
+  if (preference !== "dark" && preference !== "light") {
+    applyTheme("system", media?.matches);
+  }
+
+  function updateSystemTheme(event: MediaQueryListEvent) {
+    if (root.dataset.themePreference === "system") applyTheme("system", event.matches);
+  }
+
+  media?.addEventListener("change", updateSystemTheme);
+  return () => {
+    observer.disconnect();
+    media?.removeEventListener("change", updateSystemTheme);
+  };
+}
+
+function readTheme(): ResolvedTheme | null {
+  const theme = document.documentElement.dataset.theme;
+  return theme === "dark" || theme === "light" ? theme : null;
+}
+
+function readServerTheme() {
+  return null;
+}
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<ResolvedTheme | null>(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const { themePreference } = root.dataset;
-
-    if (themePreference === "dark" || themePreference === "light") {
-      setTheme(themePreference);
-      return;
-    }
-
-    const media = window.matchMedia?.(darkSchemeQuery);
-    setTheme(applyTheme("system", media?.matches));
-
-    function updateSystemTheme(event: MediaQueryListEvent) {
-      if (root.dataset.themePreference === "system") {
-        setTheme(applyTheme("system", event.matches));
-      }
-    }
-
-    media?.addEventListener("change", updateSystemTheme);
-    return () => media?.removeEventListener("change", updateSystemTheme);
-  }, []);
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, readServerTheme);
 
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(applyTheme(next));
+    applyTheme(next);
 
     try {
       localStorage.setItem(themeStorageKey, next);
