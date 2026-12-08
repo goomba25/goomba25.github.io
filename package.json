@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "postbuild": "node scripts/export-post-assets.mjs"
   },
   "dependencies": {
     "@shikijs/rehype": "^3.23.0",

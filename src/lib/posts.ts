@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import type { Post } from "@/types/post";
 
 const postsDirectory = path.join(process.cwd(), "_posts");
+const postAssetsDirectory = path.join(postsDirectory, "assets");
 let buildPosts: readonly Post[] | undefined;
 
 function readPosts(directory: string): Post[] {
@@ -12,7 +13,8 @@ function readPosts(directory: string): Post[] {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const filePath = path.join(directory, entry.name);
 
-    if (entry.isDirectory() && entry.name !== ".git") {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "node_modules" &&
+        filePath !== postAssetsDirectory) {
       posts.push(...readPosts(filePath));
     } else if (entry.isFile() && /\.mdx?$/.test(entry.name)) {
       posts.push(parsePost(filePath));
