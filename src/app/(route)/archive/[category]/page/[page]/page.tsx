@@ -15,5 +15,5 @@ export default async function PaginatedCategory({
 }) {
   const { category, page: pageParam } = await params;
   const page = Number(pageParam);
-  return <ArchivePage {...getArchivePage(page, category)} page={page} category={category} />;
+  return <ArchivePage {...getArchivePage(page, category)} page={page} />;
 }

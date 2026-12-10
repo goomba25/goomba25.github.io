@@ -3,22 +3,30 @@
   inset-inline-end: var(--space-5);
   inset-block-end: var(--space-5);
   z-index: var(--z-floating);
-  background-color: var(--color-button);
-  color: var(--color-button-text);
-  border: 0;
-  border-radius: var(--radius-round);
-  width: var(--control-size);
-  height: var(--control-size);
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-size);
+  block-size: var(--control-size);
+  padding: 0;
+  background-color: var(--color-scroll-top-background);
+  color: var(--color-scroll-top-text);
+  border: var(--border-width) solid var(--color-scroll-top-border);
+  border-radius: var(--radius-medium);
   font-size: var(--font-size-title);
+  line-height: 1;
   box-shadow: var(--shadow-floating);
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .scrollToTop:hover {
-  background-color: var(--color-button-hover);
+  background-color: var(--color-scroll-top-hover-background);
+  border-color: var(--color-scroll-top-hover-border);
+  color: var(--color-scroll-top-hover-text);
 }
 
 .scrollToTop:active {
-  background-color: var(--color-button-active);
+  background-color: var(--color-scroll-top-active-background);
+  border-color: var(--color-scroll-top-active-border);
+  color: var(--color-scroll-top-active-text);
 }

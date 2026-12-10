@@ -18,8 +18,8 @@
   min-inline-size: var(--control-size);
   min-block-size: var(--control-size);
   padding-inline: var(--space-2);
-  color: var(--color-link);
-  border: var(--border-width) solid var(--color-control-border);
+  color: var(--color-pagination-text);
+  border: var(--border-width) solid var(--color-pagination-border);
   border-radius: var(--radius-medium);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-semibold);
@@ -27,21 +27,21 @@
 }
 
 .list a:hover {
-  background-color: var(--color-hover);
-  color: var(--color-link-hover);
+  background-color: var(--color-pagination-hover-background);
+  color: var(--color-pagination-hover-text);
 }
 
 .list a:active {
-  color: var(--color-link-active);
+  color: var(--color-pagination-active-text);
 }
 
 .list a[aria-current="page"] {
-  border-color: var(--color-selected);
-  background-color: var(--color-selected);
-  color: var(--color-button-text);
+  border-color: var(--color-pagination-selected-border);
+  background-color: var(--color-pagination-selected-background);
+  color: var(--color-pagination-selected-text);
 }
 
 .list span[aria-disabled="true"] {
-  border-color: var(--color-border);
-  color: var(--color-muted);
+  border-color: var(--color-pagination-disabled-border);
+  color: var(--color-pagination-disabled-text);
 }

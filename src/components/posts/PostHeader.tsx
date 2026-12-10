@@ -1,13 +1,14 @@
 import type { PostSummary } from "@/types/post";
-import { PostCategories, PostDate } from "./PostMeta";
+import { PostCategory, PostDate, PostTags } from "./PostMeta";
 import styles from "./PostHeader.module.css";
 
-export default function PostHeader({ title, date, categories, excerpt }: Pick<PostSummary, "title" | "date" | "categories" | "excerpt">) {
+export default function PostHeader({ title, date, category, excerpt, tags }: Pick<PostSummary, "title" | "date" | "category" | "excerpt" | "tags">) {
   return (
     <header className={styles.header}>
-      <PostCategories categories={categories} />
+      <PostCategory category={category} />
       <h1>{title}</h1>
       {excerpt.trim() && <p>{excerpt}</p>}
+      <PostTags tags={tags} />
       <PostDate
         date={date}
         icon={(

@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-2) var(--space-3);
-  color: var(--color-muted);
+  color: var(--color-post-list-date-text);
   font-size: var(--font-size-small);
 }
 
@@ -13,7 +13,7 @@
   white-space: nowrap;
 }
 
-.categories {
+.labels {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -23,17 +23,36 @@
   margin: 0;
 }
 
-.tag {
+.label {
   display: inline-block;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-medium);
-  background-color: var(--color-category);
-  color: var(--color-category-text);
-  font-size: var(--font-size-small);
+  padding-inline: var(--space-1);
+  border: var(--border-width) solid var(--post-label-border);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-post-label);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
   font-weight: var(--font-weight-category);
   text-decoration: none;
 }
 
-a.tag:is(:hover, :focus-visible) {
-  text-decoration: underline;
+.category {
+  --post-label-border: var(--color-category-border);
+  background-color: var(--color-category-background);
+  color: var(--color-category-text);
+}
+
+a.category:is(:hover, :focus-visible) {
+  background-color: var(--color-category-hover-background);
+  color: var(--color-category-hover-text);
+}
+
+.tag {
+  --post-label-border: var(--color-tag-border);
+  background-color: var(--color-tag-background);
+  color: var(--color-tag-text);
+}
+
+.tag:is(:hover, :focus-visible) {
+  background-color: var(--color-tag-hover-background);
+  color: var(--color-tag-hover-text);
 }

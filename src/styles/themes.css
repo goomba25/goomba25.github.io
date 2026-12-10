@@ -2,77 +2,180 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-background: #ffffff; /* 페이지 전체 배경 */
-  --color-surface: #f8fafc; /* 헤더·사이드바·푸터의 보조 배경 */
-  --color-card: var(--color-background); /* 게시글 카드 배경 */
-  --color-category: #eef2f7; /* 카테고리 태그 배경 */
-  --color-category-text: #174fa3; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-background: #fbfcfe; /* 페이지 전체 배경 */
+  --color-surface: #f3f6fa; /* 헤더·사이드바·푸터의 보조 배경 */
+  --color-card: #ffffff; /* 게시글 카드 배경 */
+  --color-category-heading: var(--color-heading); /* 카테고리 대분류 제목 색상 */
+  --color-category-text: #285596; /* 카테고리 글자색 */
+  --color-category-background: #e8effa; /* 카테고리 배경 */
+  --color-category-hover-text: var(--color-link-hover); /* 카테고리 호버 글자색 */
+  --color-category-hover-background: #dce8f8; /* 카테고리 호버 배경 */
+  --color-tag-text: #245d4b; /* 게시글 태그 글자색 */
+  --color-tag-background: #e8f3ee; /* 게시글 태그 배경 */
+  --color-tag-hover-text: #174c3b; /* 게시글 태그 호버 글자색 */
+  --color-tag-hover-background: #d7ebe0; /* 게시글 태그 호버 배경 */
   --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
-  --color-search-match-background: #fef0bc; /* 검색 일치 부분의 배경 */
-  --color-search-match-text: #53350b; /* 검색 일치 부분의 글자 */
-  --color-hover: #f1f5f9; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
-  --color-text: #263244; /* 본문과 일반 UI 텍스트 */
-  --color-heading: #172133; /* 제목과 사이트 이름 */
-  --color-muted: #596579; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
-  --color-accent: #174fa3; /* 버튼과 선택 표시의 강조색 */
+  --color-search-match-background: #faedc9; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #5a4114; /* 검색 일치 부분의 글자 */
+  --color-hover: #edf2f8; /* 카드와 탐색 요소 호버 배경 */
+  --color-text: #243247; /* 본문과 일반 UI 텍스트 */
+  --color-heading: #152235; /* 제목과 사이트 이름 */
+  --color-muted: #536277; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
+  --color-accent: #2458a8; /* 버튼과 선택 표시의 강조색 */
   --color-link: var(--color-accent); /* 기본 링크 색상 */
-  --color-link-hover: #103d81; /* 링크에 포인터를 올린 상태 */
-  --color-link-active: #0a2c61; /* 링크를 누르는 상태 */
+  --color-link-hover: #194584; /* 링크 호버 색상 */
+  --color-link-active: #123563; /* 링크 활성 색상 */
   --color-header: var(--color-surface); /* 헤더 배경 */
+  --color-header-selected: var(--color-accent); /* 헤더 선택 강조색 */
+  --color-header-hover-text: var(--color-link-hover); /* 헤더 호버 글자색 */
   --color-sidebar: var(--color-surface); /* 사이드바 배경 */
+  --color-sidebar-accent: var(--color-accent); /* 사이드바 대분류와 선택 강조색 */
+  --color-sidebar-selected-background: var(--color-background); /* 사이드바 선택 배경 */
   --color-footer: var(--color-surface); /* 푸터 배경 */
   --color-footer-text: var(--color-muted); /* 푸터 저작권 문구 */
-  --color-border: #d0d7de; /* 카드, 구분선, 표의 일반 테두리 */
-  --color-control-border: #748398; /* 페이지 이동 컨트롤의 경계 */
+  --color-border: #dbe3ed; /* 카드, 구분선, 표의 일반 테두리 */
+  --color-control-border: #78879b; /* 페이지 이동 컨트롤의 경계 */
   --color-button: var(--color-accent); /* 맨 위로 이동 버튼 배경 */
-  --color-button-hover: #103d81; /* 버튼에 포인터를 올린 상태 */
-  --color-button-active: #0a2c61; /* 버튼을 누르는 상태 */
+  --color-button-hover: var(--color-link-hover); /* 버튼 호버 배경 */
+  --color-button-active: var(--color-link-active); /* 버튼 활성 배경 */
   --color-button-text: #ffffff; /* 버튼과 선택된 페이지 번호의 글자 */
   --color-selected: var(--color-accent); /* 선택된 항목의 배경과 경계 */
-  --color-focus: #6b37b3; /* 키보드 포커스 외곽선 */
-  --color-table-header: #eef2f7; /* Markdown 표 머리글 배경 */
-  --color-quote-background: #f1f5f9; /* Markdown 인용문 배경 */
-  --color-quote-border: #748398; /* Markdown 인용문 왼쪽 선 */
+  --color-focus: #6846ad; /* 키보드 포커스 외곽선 */
+  --color-table-header: #edf2f7; /* Markdown 표 머리글 배경 */
+  --color-quote-background: #f0f4f9; /* Markdown 인용문 배경 */
+  --color-quote-border: #78879b; /* Markdown 인용문 왼쪽 선 */
   --color-code-background: #eef2f7; /* 인라인 코드와 코드 블록 배경 */
-  --color-code-text: #22314b; /* 인라인 코드와 코드 블록 글자 */
-  --color-shadow: #17213324; /* 떠 있는 버튼의 그림자 */
+  --color-code-text: #26374d; /* 인라인 코드와 코드 블록 글자 */
+  --color-shadow: #1d304c1a; /* 플로팅 버튼 그림자 */
 }
 
 /* 어두운 테마 */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #111827; /* 페이지 전체 배경 */
-  --color-surface: #192336; /* 헤더·사이드바·푸터의 보조 배경 */
-  --color-card: var(--color-background); /* 게시글 카드 배경 */
-  --color-category: #23324a; /* 카테고리 태그 배경 */
-  --color-category-text: #a1c9ff; /* 게시글 목록과 상세의 카테고리 태그 글자 */
+  --color-background: #181a1f; /* 페이지 전체 배경 */
+  --color-surface: #20232a; /* 헤더·사이드바·푸터의 보조 배경 */
+  --color-card: #1e2127; /* 게시글 카드 배경 */
+  --color-category-heading: var(--color-heading); /* 카테고리 대분류 제목 색상 */
+  --color-category-text: #b5cef5; /* 카테고리 글자색 */
+  --color-category-background: #263246; /* 카테고리 배경 */
+  --color-category-hover-text: #d9e8ff; /* 카테고리 호버 글자색 */
+  --color-category-hover-background: #354962; /* 카테고리 호버 배경 */
+  --color-tag-text: #afd8c7; /* 게시글 태그 글자색 */
+  --color-tag-background: #243731; /* 게시글 태그 배경 */
+  --color-tag-hover-text: #d2eddf; /* 게시글 태그 호버 글자색 */
+  --color-tag-hover-background: #2d463d; /* 게시글 태그 호버 배경 */
   --color-search-context: var(--color-muted); /* 검색 문맥과 일치 위치의 글자 */
-  --color-search-match-background: #53431a; /* 검색 일치 부분의 배경 */
-  --color-search-match-text: #fff0bb; /* 검색 일치 부분의 글자 */
-  --color-hover: #1e293b; /* 카드와 탐색 컨트롤에 포인터를 올렸을 때의 배경 */
-  --color-text: #e2e8f0; /* 본문과 일반 UI 텍스트 */
-  --color-heading: #f1f5f9; /* 제목과 사이트 이름 */
-  --color-muted: #aebed0; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
-  --color-accent: #a1c9ff; /* 버튼과 선택 표시의 강조색 */
+  --color-search-match-background: #463925; /* 검색 일치 부분의 배경 */
+  --color-search-match-text: #ffebbf; /* 검색 일치 부분의 글자 */
+  --color-hover: #282e38; /* 카드와 탐색 요소 호버 배경 */
+  --color-text: #d4dae4; /* 본문과 일반 UI 텍스트 */
+  --color-heading: #edf0f5; /* 제목과 사이트 이름 */
+  --color-muted: #aab4c2; /* 날짜, 요약, 내비게이션의 보조 텍스트 */
+  --color-accent: #83aeea; /* 버튼과 선택 표시의 강조색 */
   --color-link: var(--color-accent); /* 기본 링크 색상 */
-  --color-link-hover: #c1dcff; /* 링크에 포인터를 올린 상태 */
-  --color-link-active: #dbeaff; /* 링크를 누르는 상태 */
-  --color-header: var(--color-surface); /* 헤더 배경 */
-  --color-sidebar: var(--color-surface); /* 사이드바 배경 */
+  --color-link-hover: #c1d8f8; /* 링크 호버 색상 */
+  --color-link-active: #dbe9fc; /* 링크 활성 색상 */
+  --color-header: #20232a; /* 헤더 배경 */
+  --color-header-selected: #b5cef5; /* 헤더 선택 강조색 */
+  --color-header-hover-text: var(--color-category-hover-text); /* 헤더 호버 글자색 */
+  --color-sidebar: #20232a; /* 사이드바 배경 */
+  --color-sidebar-accent: #a3bde4; /* 사이드바 대분류와 선택 강조색 */
+  --color-sidebar-selected-background: #2b3749; /* 사이드바 선택 배경 */
+  --color-sidebar-item-hover-background: var(--color-category-hover-background); /* 사이드바 항목 호버 배경 */
+  --color-sidebar-item-hover-text: var(--color-category-hover-text); /* 사이드바 항목 호버 글자색 */
   --color-footer: var(--color-surface); /* 푸터 배경 */
   --color-footer-text: var(--color-muted); /* 푸터 저작권 문구 */
-  --color-border: #334155; /* 카드, 구분선, 표의 일반 테두리 */
-  --color-control-border: #8394af; /* 페이지 이동 컨트롤의 경계 */
+  --color-border: #343b46; /* 카드, 구분선, 표의 일반 테두리 */
+  --color-control-border: #7c899d; /* 페이지 이동 컨트롤의 경계 */
   --color-button: var(--color-accent); /* 맨 위로 이동 버튼 배경 */
-  --color-button-hover: #c1dcff; /* 버튼에 포인터를 올린 상태 */
-  --color-button-active: #dbeaff; /* 버튼을 누르는 상태 */
-  --color-button-text: #142139; /* 버튼과 선택된 페이지 번호의 글자 */
+  --color-button-hover: var(--color-link-hover); /* 버튼 호버 배경 */
+  --color-button-active: var(--color-link-active); /* 버튼 활성 배경 */
+  --color-button-text: #142133; /* 버튼과 선택된 페이지 번호의 글자 */
   --color-selected: var(--color-accent); /* 선택된 항목의 배경과 경계 */
-  --color-focus: #e2b5ff; /* 키보드 포커스 외곽선 */
-  --color-table-header: #23324a; /* Markdown 표 머리글 배경 */
-  --color-quote-background: #1b283b; /* Markdown 인용문 배경 */
-  --color-quote-border: #8394af; /* Markdown 인용문 왼쪽 선 */
-  --color-code-background: #23324a; /* 인라인 코드와 코드 블록 배경 */
-  --color-code-text: #e3edff; /* 인라인 코드와 코드 블록 글자 */
-  --color-shadow: #00000052; /* 떠 있는 버튼의 그림자 */
+  --color-focus: #a9cfff; /* 키보드 포커스 외곽선 */
+  --color-table-header: #252c35; /* Markdown 표 머리글 배경 */
+  --color-quote-background: #202730; /* Markdown 인용문 배경 */
+  --color-quote-border: #758295; /* Markdown 인용문 왼쪽 선 */
+  --color-code-background: #15191e; /* 인라인 코드와 코드 블록 배경 */
+  --color-code-text: #d9e2ee; /* 인라인 코드와 코드 블록 글자 */
+  --color-shadow: #00000052; /* 플로팅 버튼 그림자 */
+}
+
+/* 영역별 색상 기본값 */
+:root {
+  --color-header-border: var(--color-border); /* 상단바 테두리 */
+  --color-header-title-text: var(--color-heading); /* 사이트 제목 글자색 */
+  --color-header-nav-text: var(--color-muted); /* 상단바 메뉴 글자색 */
+  --color-header-active-text: var(--color-link-active); /* 상단바 링크 누름 글자색 */
+  --color-footer-border: var(--color-border); /* 푸터 테두리 */
+  --color-scroll-top-background: var(--color-surface); /* 맨 위로 버튼 배경 */
+  --color-scroll-top-text: var(--color-heading); /* 맨 위로 버튼 화살표 색상 */
+  --color-scroll-top-border: var(--color-border); /* 맨 위로 버튼 테두리 */
+  --color-scroll-top-hover-background: var(--color-hover); /* 맨 위로 버튼 호버 배경 */
+  --color-scroll-top-active-background: var(--color-hover); /* 맨 위로 버튼 누름 배경 */
+  --color-scroll-top-hover-border: var(--color-control-border); /* 맨 위로 버튼 호버 테두리 */
+  --color-scroll-top-hover-text: var(--color-link-hover); /* 맨 위로 버튼 호버 화살표 색상 */
+  --color-scroll-top-active-border: var(--color-accent); /* 맨 위로 버튼 누름 테두리 */
+  --color-scroll-top-active-text: var(--color-link-active); /* 맨 위로 버튼 누름 화살표 색상 */
+  --color-theme-toggle-border: var(--color-control-border); /* 테마 전환 버튼 테두리 */
+  --color-theme-toggle-background: var(--color-background); /* 테마 전환 버튼 배경 */
+  --color-theme-toggle-text: var(--color-muted); /* 테마 전환 기본 아이콘 색상 */
+  --color-theme-toggle-selected-background: var(--color-header-selected); /* 테마 전환 선택 배경 */
+  --color-theme-toggle-selected-text: var(--color-button-text); /* 테마 전환 선택 아이콘 색상 */
+  --color-sidebar-border: var(--color-border); /* 사이드바 테두리와 구분선 */
+  --color-sidebar-mobile-title-text: var(--color-heading); /* 모바일 카테고리 버튼 글자색 */
+  --color-sidebar-tag-heading-text: var(--color-muted); /* 사이드바 태그 제목 글자색 */
+  --color-sidebar-item-text: var(--color-text); /* 사이드바 항목 글자색 */
+  --color-sidebar-item-hover-text: var(--color-link-hover); /* 사이드바 항목 호버 글자색 */
+  --color-sidebar-item-hover-background: var(--color-hover); /* 사이드바 항목 호버 배경 */
+  --color-card-border: var(--color-border); /* 목록 카드 테두리 */
+  --color-card-hover-background: var(--color-hover); /* 목록 카드 호버 배경 */
+  --color-card-hover-border: var(--color-control-border); /* 목록 카드 호버 테두리 */
+  --color-card-title-text: var(--color-heading); /* 목록 제목 글자색 */
+  --color-card-title-hover-text: var(--color-link-hover); /* 목록 제목 호버 글자색 */
+  --color-card-excerpt-text: var(--color-muted); /* 목록 요약 글자색 */
+  --color-pagination-text: var(--color-link); /* 페이지 번호 글자색 */
+  --color-pagination-border: var(--color-control-border); /* 페이지 번호 테두리 */
+  --color-pagination-hover-background: var(--color-hover); /* 페이지 번호 호버 배경 */
+  --color-pagination-hover-text: var(--color-link-hover); /* 페이지 번호 호버 글자색 */
+  --color-pagination-active-text: var(--color-link-active); /* 페이지 번호 누름 글자색 */
+  --color-pagination-selected-border: var(--color-selected); /* 선택된 페이지 번호 테두리 */
+  --color-pagination-selected-background: var(--color-selected); /* 선택된 페이지 번호 배경 */
+  --color-pagination-selected-text: var(--color-button-text); /* 선택된 페이지 번호 글자색 */
+  --color-pagination-disabled-border: var(--color-border); /* 비활성 페이지 버튼 테두리 */
+  --color-pagination-disabled-text: var(--color-muted); /* 비활성 페이지 버튼 글자색 */
+  --color-archive-heading-border: var(--color-border); /* 목록 제목 구분선 */
+  --color-archive-count-text: var(--color-muted); /* 목록 글 수 글자색 */
+  --color-archive-empty-text: var(--color-muted); /* 빈 목록 안내 글자색 */
+  --color-archive-empty-background: var(--color-sidebar); /* 빈 목록 안내 배경 */
+  --color-post-list-date-text: var(--color-muted); /* 목록 날짜 글자색 */
+  --color-category-border: var(--color-border); /* 카테고리 박스 테두리 */
+  --color-tag-border: var(--color-border); /* 태그 박스 테두리 */
+  --color-post-header-border: var(--color-border); /* 상세 헤더 구분선 */
+  --color-post-header-excerpt-text: var(--color-muted); /* 상세 요약 글자색 */
+  --color-post-header-date-text: var(--color-muted); /* 상세 날짜 글자색 */
+  --color-post-navigation-divider: var(--color-border); /* 이전·다음 글 영역 구분선 */
+  --color-post-navigation-background: var(--color-card); /* 이전·다음 글 링크 배경 */
+  --color-post-navigation-border: var(--color-border); /* 이전·다음 글 링크 테두리 */
+  --color-post-navigation-text: var(--color-heading); /* 이전·다음 글 제목 색상 */
+  --color-post-navigation-muted: var(--color-muted); /* 이전·다음 글 방향과 보조 안내 글자색 */
+  --color-post-navigation-hover-background: var(--color-hover); /* 이전·다음 글 호버 배경 */
+  --color-post-navigation-hover-border: var(--color-control-border); /* 이전·다음 글 호버 테두리 */
+  --color-post-navigation-hover-text: var(--color-link-hover); /* 이전·다음 글 호버 글자색 */
+  --color-toc-border: var(--color-border); /* 목차 테두리 */
+  --color-toc-background: var(--color-surface); /* 목차 배경 */
+  --color-toc-title-text: var(--color-heading); /* 목차 제목 글자색 */
+  --color-toc-chevron: var(--color-muted); /* 목차 펼침 화살표 색상 */
+  --color-copy-button-text: var(--color-muted); /* 복사 버튼 아이콘 색상 */
+  --color-copy-button-background: var(--color-background); /* 복사 버튼 배경 */
+  --color-copy-button-border: var(--color-control-border); /* 복사 버튼 테두리 */
+  --color-copy-button-hover-text: var(--color-link-hover); /* 복사 버튼 호버 아이콘 색상 */
+  --color-copy-button-hover-background: var(--color-hover); /* 복사 버튼 호버 배경 */
+  --color-search-input-border: var(--color-control-border); /* 검색창 테두리 */
+  --color-search-input-background: var(--color-background); /* 검색창 배경 */
+  --color-search-input-text: var(--color-text); /* 검색 입력 글자색 */
+  --color-search-placeholder-text: var(--color-muted); /* 검색 안내 글자색 */
+  --color-search-button-text: var(--color-link); /* 검색 버튼 아이콘 색상 */
+  --color-search-button-hover-background: var(--color-hover); /* 검색 버튼 호버 배경 */
+  --color-search-snippet-background: var(--color-surface); /* 검색 본문 스니펫 배경 */
 }

@@ -1,24 +1,29 @@
+/* 공통 스타일 모듈 */
 @import "./themes.css";
 @import "./tokens.css";
 @import "./typography.css";
 @import "./markdown.css";
 
+/* 스크롤바 공간 확보 */
 html {
   scrollbar-gutter: stable;
 }
 
+/* 스크롤바 공간 미지원 환경 */
 @supports not (scrollbar-gutter: stable) {
   html {
     overflow-y: scroll;
   }
 }
 
+/* 테두리 포함 박스 크기 */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* 페이지 기본 색상과 글꼴 */
 body {
   margin: 0;
   background-color: var(--color-background);
@@ -29,17 +34,20 @@ body {
   line-height: var(--line-height-body);
 }
 
+/* 제목 공통 서체 */
 :where(h1, h2, h3, h4, h5, h6) {
   color: var(--color-heading);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
 
+/* 페이지 제목 크기와 여백 */
 :where(h1) {
   font-size: var(--font-size-page-title);
   margin-block: var(--space-4);
 }
 
+/* 링크 기본 스타일과 상태별 색상 */
 :where(a) {
   color: var(--color-link);
   text-underline-offset: 0.15em;
@@ -53,14 +61,17 @@ body {
   color: var(--color-link-active);
 }
 
+/* 입력 요소 글꼴 상속 */
 :where(button, input, select, textarea) {
   font: inherit;
 }
 
+/* 코드 요소 고정폭 글꼴 */
 :where(code, pre, kbd, samp) {
   font-family: var(--font-mono);
 }
 
+/* 키보드 포커스 외곽선 */
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);

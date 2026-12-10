@@ -1,5 +1,5 @@
 :root {
-  /* 0.25rem 단위의 간격, 숫자는 기본 간격의 배수 */
+  /* 0.25rem 단위 기본 간격 */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -10,28 +10,29 @@
   --space-10: 2.5rem;
   --space-15: 3.75rem;
 
-  /* 페이지 전체 너비에 좌우 여백 포함 */
-  --layout-max-width: 75rem;
-  --layout-reading-width: 52rem; /* 기술 문서 본문의 최대 너비 */
-  --layout-gutter: var(--space-4);
-  --layout-sidebar-width: 15.625rem;
-  --layout-sidebar-gap: var(--space-8);
-  --layout-header-height: 7.5rem;
-  --layout-section-spacing: var(--space-8);
-  --control-size: 2.5rem;
+  /* 레이아웃 치수 */
+  --layout-max-width: 75rem; /* 좌우 여백 포함 페이지 최대 너비 */
+  --layout-reading-width: 52rem; /* 게시글 본문 최대 너비 */
+  --layout-gutter: var(--space-4); /* 레이아웃 기본 간격 */
+  --layout-sidebar-width: 15.625rem; /* 사이드바 너비 */
+  --layout-sidebar-gap: var(--space-8); /* 사이드바와 본문 간격 */
+  --layout-header-height: 7.5rem; /* 헤더 높이 기준 */
+  --layout-section-spacing: var(--space-8); /* 페이지 섹션 간격 */
+  --control-size: 2.5rem; /* 입력 요소와 버튼 높이 기준 */
 
-  --border-width: 1px;
-  --border-emphasis: 4px;
-  --radius-small: 0.25rem;
-  --radius-medium: 0.5rem;
-  --radius-round: 50%;
-  --shadow-floating: 0 2px 6px var(--color-shadow);
-  --focus-width: 2px;
-  --focus-offset: 2px;
-  --transition-fast: 150ms ease-out;
-  --z-floating: 10;
+  --border-width: 1px; /* 기본 테두리 두께 */
+  --border-emphasis: 4px; /* 강조 테두리 두께 */
+  --radius-small: 0.25rem; /* 작은 모서리 반경 */
+  --radius-medium: 0.5rem; /* 중간 모서리 반경 */
+  --radius-round: 50%; /* 원형 모서리 반경 */
+  --shadow-floating: 0 2px 6px var(--color-shadow); /* 플로팅 요소 그림자 */
+  --focus-width: 2px; /* 포커스 외곽선 두께 */
+  --focus-offset: 2px; /* 포커스 외곽선 간격 */
+  --transition-fast: 150ms ease-out; /* 빠른 요소 전환 */
+  --z-floating: 10; /* 플로팅 요소 쌓임 순서 */
 }
 
+/* 동작 줄이기 설정의 전환 시간 */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-fast: 0ms;

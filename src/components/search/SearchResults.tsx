@@ -85,7 +85,7 @@ export default function SearchResults() {
               excerpt: <HighlightedText text={post.excerpt} terms={terms} />,
               extraContent: (
                 <SearchSnippet details={getSearchDetails(post, terms)} terms={terms}
-                  href={getPostHref(post.categories[0], post.slug)} />
+                  href={getPostHref(post.category, post.slug)} />
               ),
             })}
           />

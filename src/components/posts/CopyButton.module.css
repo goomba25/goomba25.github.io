@@ -16,7 +16,7 @@
   min-block-size: var(--control-size);
   min-inline-size: var(--control-size);
   padding: 0;
-  color: var(--color-muted);
+  color: var(--color-copy-button-text);
   background: transparent;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-small);
@@ -27,8 +27,8 @@
 }
 
 .code .button {
-  background-color: var(--color-background);
-  border-color: var(--color-control-border);
+  background-color: var(--color-copy-button-background);
+  border-color: var(--color-copy-button-border);
 }
 
 .button:disabled {
@@ -36,8 +36,8 @@
 }
 
 .button:is(:hover, :focus-visible) {
-  color: var(--color-link-hover);
-  background-color: var(--color-hover);
+  color: var(--color-copy-button-hover-text);
+  background-color: var(--color-copy-button-hover-background);
 }
 
 .button svg {
