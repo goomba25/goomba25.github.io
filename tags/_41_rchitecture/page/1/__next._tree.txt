@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"tagSlug","t":"d","k":"_41_rchitecture","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"tags","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(route)","h":96,"c":"$Q2"}]]
-0:{"b":"jnSrcxOHepch9VIvQ8-rI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"1Bshr-fTPMX89vw5p_PlM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
