@@ -1,26 +1,29 @@
 :root {
-  /* 시스템 글꼴과 운영체제별 한글 폰트를 순서대로 사용 */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; /* 기본 글꼴과 한글 대체 글꼴 */
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
-    "D2Coding", monospace;
+    "D2Coding", monospace; /* 코드용 고정폭 글꼴 */
 
-  --font-size-small: 0.875rem;
-  --font-size-body: 1rem;
-  --font-size-subtitle: 1.125rem;
-  --font-size-title: 1.25rem;
-  --font-size-heading: 1.5rem;
-  --font-size-page-title: 2rem;
-  --font-size-feature-title: clamp(var(--font-size-page-title), 4vw, 2.75rem); /* 프로필 제목 */
-  --font-size-post-title: clamp(1.375rem, calc(1.05rem + 1.2vw), 1.75rem); /* 게시글 상세 제목, 22–28px */
-  --font-size-reading: 1.0625rem; /* 게시글 본문 글자 크기 */
+  --font-size-small: 0.875rem; /* 보조 텍스트 크기 */
+  --font-size-category-heading: var(--font-size-body); /* 카테고리 대분류 제목 크기 */
+  --font-size-body: 1rem; /* 기본 본문 크기 */
+  --font-size-subtitle: 1.125rem; /* 부제목 크기 */
+  --font-size-title: 1.25rem; /* 작은 제목 크기 */
+  --font-size-heading: 1.5rem; /* 일반 제목 크기 */
+  --font-size-page-title: 2rem; /* 페이지 제목 크기 */
+  --font-size-feature-title: clamp(var(--font-size-page-title), 4vw, 2.75rem); /* 프로필 제목 크기 */
+  --font-size-post-label: 0.8125rem; /* 카테고리와 태그 글자 크기 */
+  --font-size-post-list-title: 1.375rem; /* 게시글 목록 제목 크기 */
+  --font-size-post-title: clamp(1.375rem, calc(1.05rem + 1.2vw), 1.75rem); /* 게시글 상세 제목 크기 */
+  --font-size-reading: 1.0625rem; /* 게시글 본문 크기 */
 
-  --font-weight-normal: 400;
-  --font-weight-category: var(--font-weight-normal); /* 게시글 목록과 상세의 카테고리 태그 굵기 */
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --line-height-tight: 1.3;
-  --line-height-body: 1.6;
-  --line-height-reading: 1.75;
-  --line-height-code: 1.55; /* 여러 줄 코드의 줄 간격 */
+  --font-weight-normal: 400; /* 기본 글자 굵기 */
+  --font-weight-category: var(--font-weight-normal); /* 카테고리와 태그 굵기 */
+  --font-weight-semibold: 600; /* 중간 강조 굵기 */
+  --font-weight-bold: 700; /* 제목과 강조 글자 굵기 */
+  --font-weight-category-heading: var(--font-weight-bold); /* 카테고리 대분류 제목 굵기 */
+  --line-height-tight: 1.3; /* 짧은 제목과 라벨 줄 높이 */
+  --line-height-body: 1.6; /* 기본 본문 줄 높이 */
+  --line-height-reading: 1.75; /* 게시글 본문 줄 높이 */
+  --line-height-code: 1.55; /* 코드 블록 줄 높이 */
 }

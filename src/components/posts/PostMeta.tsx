@@ -1,30 +1,38 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categories } from "@/config/categories";
+import { getTagHref } from "@/lib/tag-path";
 import type { PostSummary } from "@/types/post";
 import styles from "./PostMeta.module.css";
 
 const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 
-export function PostCategories({ categories: slugs }: Pick<PostSummary, "categories">) {
-  if (slugs.length === 0) {
-    return null;
-  }
+export function PostCategory({ category: slug }: Pick<PostSummary, "category">) {
+  if (!slug) return null;
+
+  const category = categories.find((item) => item.slug === slug);
 
   return (
-    <ul className={styles.categories} aria-label="Categories">
-      {Array.from(new Set(slugs), (slug) => {
-        const category = categories.find((item) => item.slug === slug);
-        return (
-          <li key={slug}>
-            {category ? (
-              <Link className={styles.tag} href={`/archive/${slug}`}>{category.name}</Link>
-            ) : (
-              <span className={styles.tag}>{slug}</span>
-            )}
-          </li>
-        );
-      })}
+    <ul className={styles.labels} aria-label="Categories">
+      <li>
+        {category ? (
+          <Link className={`${styles.label} ${styles.category}`} href={`/archive/${slug}`}>{category.name}</Link>
+        ) : (
+          <span className={`${styles.label} ${styles.category}`}>{slug}</span>
+        )}
+      </li>
+    </ul>
+  );
+}
+
+export function PostTags({ tags }: Pick<PostSummary, "tags">) {
+  if (tags.length === 0) return null;
+
+  return (
+    <ul className={styles.labels} aria-label="Tags">
+      {tags.map((tag) => (
+        <li key={tag}><Link className={`${styles.label} ${styles.tag}`} href={getTagHref(tag)}>#{" "}{tag}</Link></li>
+      ))}
     </ul>
   );
 }
@@ -46,14 +54,14 @@ export function PostDate({ date, icon }: PostDateProps) {
   );
 }
 
-export default function PostMeta({ date, categories }: Pick<PostSummary, "date" | "categories">) {
-  if (!date && categories.length === 0) {
+export default function PostMeta({ date, category }: Pick<PostSummary, "date" | "category">) {
+  if (!date && !category) {
     return null;
   }
 
   return (
     <div className={styles.meta}>
-      <PostCategories categories={categories} />
+      <PostCategory category={category} />
       <PostDate date={date} />
     </div>
   );

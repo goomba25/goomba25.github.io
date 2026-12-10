@@ -3,7 +3,8 @@ export interface PostSummary {
   title: string;
   date: string;
   excerpt: string;
-  categories: readonly string[];
+  category: string;
+  tags: readonly string[];
 }
 
 export interface Post extends PostSummary {

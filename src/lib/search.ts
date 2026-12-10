@@ -33,8 +33,8 @@ export function isSearchIndex(value: unknown): value is SearchPost[] {
     isRecord(post) && typeof post.slug === "string" && typeof post.title === "string"
     && typeof post.date === "string" && (!post.date || !Number.isNaN(Date.parse(post.date)))
     && typeof post.excerpt === "string"
-    && Array.isArray(post.categories) && post.categories.length > 0
-    && post.categories.every((category: unknown) => typeof category === "string" && category.length > 0)
+    && typeof post.category === "string" && post.category.length > 0
+    && Array.isArray(post.tags) && post.tags.every((tag: unknown) => typeof tag === "string")
     && Array.isArray(post.sections) && post.sections.every(isSearchSection)
   );
 }
@@ -55,17 +55,15 @@ function normalize(text: string) {
   return text.normalize("NFKC").toLowerCase();
 }
 
-function categoryNames(post: SearchPost) {
-  return post.categories.map((slug) => {
-    const category = categories.find((item) => item.slug === slug);
-    return category ? `${slug} ${category.name} ${category.displayName}` : slug;
-  });
+function categoryNames({ category: slug }: SearchPost) {
+  const category = categories.find((item) => item.slug === slug);
+  return category ? `${slug} ${category.name} ${category.displayName}` : slug;
 }
 
 function searchFields(post: SearchPost) {
   const headings = post.sections.map(({ title }) => title ?? "").join(" ");
   const body = post.sections.flatMap(({ blocks }) => blocks.map(({ text }) => text)).join(" ");
-  return [post.title, categoryNames(post).join(" "), post.excerpt, headings, body].map(normalize);
+  return [post.title, categoryNames(post), post.excerpt, headings, body].map(normalize);
 }
 
 export function getSearchTerms(query: string) {
@@ -171,7 +169,7 @@ export function getSearchDetails(post: SearchPost, terms: readonly string[]) {
   const locations: string[] = [];
   for (const [label, text] of [
     ["Title", post.title],
-    ["Category", categoryNames(post).join(" ")],
+    ["Category", categoryNames(post)],
     ["Description", post.excerpt],
     ["Heading", post.sections.map(({ title }) => title ?? "").join(" ")],
   ]) {

@@ -44,13 +44,12 @@ export async function getSearchIndex(): Promise<SearchPost[]> {
   const indexed = new Set<string>();
   const documents: SearchPost[] = [];
 
-  for (const { title, slug, date, excerpt, categories, content } of getAllPosts()) {
-    const category = categories[0];
+  for (const { title, slug, date, excerpt, category, tags, content } of getAllPosts()) {
     const key = `${category}/${slug}`;
     if (!category || indexed.has(key)) continue;
 
     indexed.add(key);
-    documents.push({ title, slug, date, excerpt, categories, sections: await indexContent(content) });
+    documents.push({ title, slug, date, excerpt, category, tags, sections: await indexContent(content) });
   }
 
   return documents;

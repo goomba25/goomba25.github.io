@@ -1,6 +1,6 @@
 .global {
   background-color: var(--color-header);
-  border-bottom: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-header-border);
 }
 
 .inner {
@@ -16,7 +16,7 @@
 }
 
 .page_name {
-  color: var(--color-heading);
+  color: var(--color-header-title-text);
   font-size: var(--font-size-page-title);
   font-weight: var(--font-weight-bold);
   font-style: italic;
@@ -37,27 +37,28 @@
 .nav_link {
   display: block;
   padding: var(--space-2);
-  color: var(--color-muted);
+  border-radius: var(--radius-small);
+  color: var(--color-header-nav-text);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 
 .nav_link[aria-current] {
-  color: var(--color-link);
+  color: var(--color-header-selected);
   text-decoration: underline;
   text-decoration-thickness: var(--focus-width);
   text-underline-offset: var(--space-1);
 }
 
-.page_name:hover,
-.nav_link:hover {
-  color: var(--color-link-hover);
+.page_name:is(:hover, :focus-visible),
+.nav_link:is(:hover, :focus-visible) {
+  color: var(--color-header-hover-text);
 }
 
 .page_name:active,
 .nav_link:active {
-  color: var(--color-link-active);
+  color: var(--color-header-active-text);
 }
 
 .actions {

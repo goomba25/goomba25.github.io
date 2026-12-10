@@ -6,9 +6,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPostWithNeighbors } from "@/lib/posts";
 
 export function generateStaticParams() {
-  return getAllPosts().flatMap(({ categories, slug }) =>
-    Array.from(new Set(categories), (category) => ({ category, slug }))
-  );
+  return getAllPosts().flatMap(({ category, slug }) => category ? [{ category, slug }] : []);
 }
 
 export default async function PostPage({

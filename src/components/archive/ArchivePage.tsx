@@ -10,7 +10,6 @@ interface ArchivePageProps {
   page: number;
   pageCount: number;
   basePath: string;
-  category?: string;
 }
 
 export default function ArchivePage({
@@ -20,7 +19,6 @@ export default function ArchivePage({
   page,
   pageCount,
   basePath,
-  category,
 }: ArchivePageProps) {
   return (
     <>
@@ -32,7 +30,7 @@ export default function ArchivePage({
         <p className={styles.empty}>No posts yet.</p>
       ) : (
         <>
-          <PostList posts={posts} category={category} />
+          <PostList posts={posts} />
           <Pagination currentPage={page} pageCount={pageCount} getHref={(number) => `${basePath}/page/${number}`} />
         </>
       )}

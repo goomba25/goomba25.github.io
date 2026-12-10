@@ -5,7 +5,7 @@
   gap: var(--space-3);
   margin-block-start: var(--space-8);
   padding-block-start: var(--space-6);
-  border-block-start: var(--border-width) solid var(--color-border);
+  border-block-start: var(--border-width) solid var(--color-post-navigation-divider);
 }
 
 .card {
@@ -13,10 +13,10 @@
   align-content: start;
   gap: var(--space-1);
   padding: var(--space-4);
-  background-color: var(--color-card);
-  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-post-navigation-background);
+  border: var(--border-width) solid var(--color-post-navigation-border);
   border-radius: var(--radius-medium);
-  color: var(--color-heading);
+  color: var(--color-post-navigation-text);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-muted);
+  color: var(--color-post-navigation-muted);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-normal);
 }
@@ -50,7 +50,7 @@
 }
 
 .empty {
-  color: var(--color-muted);
+  color: var(--color-post-navigation-muted);
 }
 
 .empty .title {
@@ -58,9 +58,9 @@
 }
 
 a.card:is(:hover, :focus-visible) {
-  background-color: var(--color-hover);
-  border-color: var(--color-control-border);
-  color: var(--color-link-hover);
+  background-color: var(--color-post-navigation-hover-background);
+  border-color: var(--color-post-navigation-hover-border);
+  color: var(--color-post-navigation-hover-text);
 }
 
 a.card:is(:hover, :focus-visible) .title {

@@ -8,5 +8,5 @@ export function generateStaticParams() {
 
 export default async function CategoryArchive({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
-  return <ArchivePage {...getArchivePage(1, category)} page={1} category={category} />;
+  return <ArchivePage {...getArchivePage(1, category)} page={1} />;
 }

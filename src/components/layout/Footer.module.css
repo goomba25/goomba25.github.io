@@ -1,6 +1,6 @@
 .global {
   background-color: var(--color-footer);
-  border-top: var(--border-width) solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-footer-border);
   padding: var(--space-10) var(--layout-gutter) var(--space-15);
   display: flex;
   justify-content: center;
