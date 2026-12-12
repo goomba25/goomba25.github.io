@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/0_vth5_qbu1f3.css","style"]
+:HL["/_next/static/chunks/0w7o4bkye5loc.css","style"]
+:HL["/assets/4e624d5021ae3089829e1b275b113e98140245b6d288368a2186159b2feca0e5/d55e2d171abab74e4721c8ed54e1f8084ab03be726247fba27d90187620ce544.png","image"]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"slug","t":"d","k":"qnx-architecture","s":["page"]},"h":96,"c":"$Q5"}]]
+3:[["children",{"s":{"n":"category","t":"d","k":"platform","s":["page"]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"archive","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(route)","h":96,"c":"$Q2"}]]
+0:{"b":"ckjI89vO4KDvSEk4gCV4y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

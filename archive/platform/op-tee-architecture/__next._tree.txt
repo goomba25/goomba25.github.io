@@ -3,7 +3,7 @@
 :HL["/assets/3f89c30bd11cae8ec3aea7de19ecad1be35a41603f5666e322899ca97c264193/23f80286a5cd5647aa9ed0fa45fc27b5ceb8a4ec22dfb5e6c2ff968eaf088844.png","image"]
 5:[["children",{"s":"__PAGE__","h":160}]]
 4:[["children",{"s":{"n":"slug","t":"d","k":"op-tee-architecture","s":["page"]},"h":96,"c":"$Q5"}]]
-3:[["children",{"s":{"n":"category","t":"d","k":"optee","s":["page"]},"h":96,"c":"$Q4"}]]
+3:[["children",{"s":{"n":"category","t":"d","k":"platform","s":["page"]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"archive","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(route)","h":96,"c":"$Q2"}]]
-0:{"b":"lW1r3kZmL3qsaKvJQRLYN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ckjI89vO4KDvSEk4gCV4y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
