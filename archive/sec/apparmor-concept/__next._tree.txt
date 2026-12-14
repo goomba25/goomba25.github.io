@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/0_vth5_qbu1f3.css","style"]
+:HL["/_next/static/chunks/0w7o4bkye5loc.css","style"]
+:HL["/assets/08ad59a357a1408eb80468094b759b57ef039366bdc661089e3eeea69196d6db/29f7247be47b75b0152dd7045b16d9bf8ac8c5fb60e7a01c20e30c46c9392aad.png","image"]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"slug","t":"d","k":"apparmor-concept","s":["page"]},"h":96,"c":"$Q5"}]]
+3:[["children",{"s":{"n":"category","t":"d","k":"sec","s":["page"]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"archive","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(route)","h":96,"c":"$Q2"}]]
+0:{"b":"LpSA3RDgk3MHoHZ0GeTbm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
