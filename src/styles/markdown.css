@@ -92,6 +92,29 @@
 .markdown blockquote > :first-child { margin-block-start: 0; }
 .markdown blockquote > :last-child { margin-block-end: 0; }
 
+/* Callout 아이콘과 본문 */
+.markdown .callout {
+  color: var(--color-callout-text);
+  background-color: var(--color-callout-background);
+  border-inline-start-color: var(--color-callout-border);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.markdown .callout > span {
+  flex: none;
+}
+
+.markdown .callout > div {
+  font-size: var(--font-size-callout);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.markdown .callout > div > :first-child { margin-block-start: 0; }
+.markdown .callout > div > :last-child { margin-block-end: 0; }
+
 /* 가로 구분선 */
 .markdown hr {
   margin-block: var(--space-8);

@@ -44,6 +44,9 @@
   --color-table-header: #edf2f7; /* Markdown 표 머리글 배경 */
   --color-quote-background: #f0f4f9; /* Markdown 인용문 배경 */
   --color-quote-border: #78879b; /* Markdown 인용문 왼쪽 선 */
+  --color-callout-background: #f0f4f9; /* 콜아웃 배경 */
+  --color-callout-border: #78879b; /* 콜아웃 왼쪽 선 */
+  --color-callout-text: var(--color-text); /* 콜아웃 본문 */
   --color-code-background: #eef2f7; /* 인라인 코드와 코드 블록 배경 */
   --color-code-text: #26374d; /* 인라인 코드와 코드 블록 글자 */
   --color-shadow: #1d304c1a; /* 플로팅 버튼 그림자 */
@@ -96,6 +99,9 @@
   --color-table-header: #252c35; /* Markdown 표 머리글 배경 */
   --color-quote-background: #202730; /* Markdown 인용문 배경 */
   --color-quote-border: #758295; /* Markdown 인용문 왼쪽 선 */
+  --color-callout-background: #202730; /* 콜아웃 배경 */
+  --color-callout-border: #758295; /* 콜아웃 왼쪽 선 */
+  --color-callout-text: var(--color-text); /* 콜아웃 본문 */
   --color-code-background: #15191e; /* 인라인 코드와 코드 블록 배경 */
   --color-code-text: #d9e2ee; /* 인라인 코드와 코드 블록 글자 */
   --color-shadow: #00000052; /* 플로팅 버튼 그림자 */
