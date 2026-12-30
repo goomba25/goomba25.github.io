@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/0pmomuxpk5are.css","style"]
+:HL["/_next/static/chunks/0w7o4bkye5loc.css","style"]
+:HL["/assets/f1b0e2dcfd3306b7aee66b666b18a14e0773264bdd7f2c90fea80d788ebe84ba/4151090dc73f279210e72009cb24184970ef67447decf45022e493e357812529.png","image"]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"slug","t":"d","k":"dac-in-qnx","s":["page"]},"h":96,"c":"$Q5"}]]
+3:[["children",{"s":{"n":"category","t":"d","k":"sec","s":["page"]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"archive","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(route)","h":96,"c":"$Q2"}]]
+0:{"b":"fbSBtx3gUxnjewFbROxPN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
